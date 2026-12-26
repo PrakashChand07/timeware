@@ -40,7 +40,7 @@
       assign ratio = 1
     endif
   -%}
-  <div class="card-wrapper product-card-wrapper underline-links-hover">
+  <div class="card-wrapper product-card-wrapper modern-product-card underline-links-hover">
     <div
       class="
         card card--{{ settings.card_style }}
@@ -124,40 +124,86 @@
               </a>
             </h3>
           </div>
-          <div class="card__badge {{ settings.badge_position }}">
-            {%- if card_product.available == false -%}
-              <span
-                id="NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
-                class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}"
-              >
-                {{- 'products.product.sold_out' | t -}}
-              </span>
-            {%- elsif card_product.compare_at_price > card_product.price and card_product.available -%}
-
-
-               <!--------------- Start of Save Amount Code --------------->
-
-
-              {%- if card_product.compare_at_price > card_product.price -%}
-              <p class="savings-amount">YOU SAVE {{ card_product.compare_at_price | minus: card_product.price | money_without_trailing_zeros }}</p>
-              {%- endif -%}
-
-              <!--------------- End of Save Amount Code --------------->
-
-
-              
-             
-                <!-- id="NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
-                class="badge badge--bottom-left color-{{ settings.sale_badge_color_scheme }}"
-              > -->
-                <!-- {{- 'products.product.on_sale' | t -}} -->
-              </span>
-            {%- endif -%}
-          </div>
+          {%- liquid
+            assign swatch_label = 'Options'
+            for option in card_product.options
+              assign opt_down = option | downcase
+              if opt_down contains 'color' or opt_down contains 'colour'
+                assign swatch_label = 'Colours'
+              endif
+            endfor
+          -%}
         </div>
+        {%- if card_product.variants.size > 1 -%}
+          <div class="struct-card__swatches-pill struct-card__swatches-pill--overlay" aria-hidden="true">
+            <div class="struct-card__swatches-stack">
+              {%- assign rendered_thumbs = 0 -%}
+              {%- assign seen_urls = '' -%}
+              {%- for variant in card_product.variants -%}
+                {%- if variant.featured_media and rendered_thumbs < 4 -%}
+                  {%- assign thumb_id = variant.featured_media.id | append: ',' -%}
+                  {%- unless seen_urls contains thumb_id -%}
+                    {%- assign seen_urls = seen_urls | append: thumb_id -%}
+                    <span class="struct-card__swatch-thumb">
+                      <img
+                        src="{{ variant.featured_media | image_url: width: 64 }}"
+                        alt=""
+                        loading="lazy"
+                        width="24"
+                        height="24"
+                      >
+                    </span>
+                    {%- assign rendered_thumbs = rendered_thumbs | plus: 1 -%}
+                  {%- endunless -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if rendered_thumbs == 0 and card_product.media.size > 1 -%}
+                {%- for media in card_product.media limit: 4 -%}
+                  <span class="struct-card__swatch-thumb">
+                    <img
+                      src="{{ media | image_url: width: 64 }}"
+                      alt=""
+                      loading="lazy"
+                      width="24"
+                      height="24"
+                    >
+                  </span>
+                {%- endfor -%}
+              {%- endif -%}
+            </div>
+            <span class="struct-card__swatches-count">
+              {{ card_product.variants.size }} {{ swatch_label | downcase }}
+            </span>
+          </div>
+        {%- endif -%}
       </div>
       <div class="card__content">
         <div class="card__information">
+          <div class="struct-card__topbar">
+            <span class="struct-card__status{% if card_product.available == false %} struct-card__status--soldout{% endif %}">
+              <span class="struct-card__status-dot" aria-hidden="true"></span>
+              {%- if card_product.available -%}
+                In Stock
+              {%- else -%}
+                Out of Stock
+              {%- endif -%}
+            </span>
+            {%- if card_product.available == false -%}
+              <span
+                id="NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
+                class="struct-card__top-badge struct-card__top-badge--soldout"
+              >
+                {{- 'products.product.sold_out' | t -}}
+              </span>
+            {%- elsif card_product.compare_at_price > card_product.price -%}
+              <span
+                id="NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
+                class="struct-card__top-badge"
+              >
+                Save {{ card_product.compare_at_price | minus: card_product.price | money_without_trailing_zeros }}
+              </span>
+            {%- endif -%}
+          </div>
           <h3
             class="card__heading{% if card_product.featured_media or settings.card_style == 'standard' %} h5{% endif %}"
             {% if card_product.featured_media or settings.card_style == 'card' %}
@@ -174,10 +220,6 @@
             </a>
           </h3>
           <div class="card-information">
-            {%- if show_vendor -%}
-              <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
-              <div class="caption-with-letter-spacing light">{{ card_product.vendor }}</div>
-            {%- endif -%}
 
             
 
@@ -221,7 +263,9 @@
               </p>
             {%- endif -%}
 
-            {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
+            <div class="modern-card__price-row">
+              {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
+            </div>
             {%- if card_product.quantity_price_breaks_configured? -%}
               {% if card_product.variants.size == 1 and quick_add == 'bulk' %}
                 {% liquid
@@ -306,8 +350,10 @@
           </div>
         </div>
         {% assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id %}
-        {% if quick_add == 'standard' %}
-          <div class="quick-add no-js-hidden">
+        <div class="struct-card__divider" aria-hidden="true"></div>
+        <div class="struct-card__actions{% unless quick_add == 'standard' %} struct-card__actions--single{% endunless %}">
+          {% if quick_add == 'standard' %}
+            <div class="quick-add no-js-hidden">
             {%- liquid
               assign qty_rules = false
               if card_product.selected_or_first_available_variant.quantity_rule.min > 1 or card_product.selected_or_first_available_variant.quantity_rule.max != null or card_product.selected_or_first_available_variant.quantity_rule.increment > 1
@@ -326,11 +372,9 @@
                   data-product-url="{{ card_product.url }}"
                 >
                   {{ 'products.product.choose_options' | t }}
-                  {%- if horizontal_quick_add -%}
-                    <span class="icon-wrap">
-                      {{- 'icon-arrow.svg' | inline_asset_content -}}
-                    </span>
-                  {%- endif -%}
+                  <span class="icon-wrap modern-card__btn-arrow" aria-hidden="true">
+                    {{- 'icon-arrow.svg' | inline_asset_content -}}
+                  </span>
                   {%- render 'loading-spinner' -%}
                 </button>
               </modal-opener>
@@ -394,9 +438,9 @@
                     <span class="sold-out-message hidden">
                       {{ 'products.product.sold_out' | t }}
                     </span>
-                    {%- if horizontal_quick_add -%}
-                      <span class="icon-wrap">
-                        {{- 'icon-plus.svg' | inline_asset_content -}}
+                    {%- if card_product.selected_or_first_available_variant.available -%}
+                      <span class="icon-wrap modern-card__btn-arrow" aria-hidden="true">
+                        {{- 'icon-arrow.svg' | inline_asset_content -}}
                       </span>
                     {%- endif -%}
                     {%- render 'loading-spinner' -%}
@@ -565,6 +609,16 @@
             </div>
           {% endif %}
         {% endif %}
+          {%- if quick_add == 'standard' -%}
+            <a href="{{ card_product.url }}" class="struct-card__btn-secondary">
+              VIEW
+            </a>
+          {%- else -%}
+            <a href="{{ card_product.url }}" class="struct-card__btn-primary">
+              VIEW PRODUCT
+            </a>
+          {%- endif -%}
+        </div>
         <div class="card__badge {{ settings.badge_position }}">
           {%- if card_product.available == false -%}
             <span
@@ -593,7 +647,7 @@
       assign ratio = 0.8
     endif
   -%}
-  <div class="card-wrapper product-card-wrapper underline-links-hover">
+  <div class="card-wrapper product-card-wrapper modern-product-card underline-links-hover">
     <div
       class="
         card card--{{ settings.card_style }}

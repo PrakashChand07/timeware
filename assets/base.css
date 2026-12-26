@@ -3627,3 +3627,21 @@ details-disclosure > details {
                               font-weight: bold;
                                                               }
 
+/* ==========================================================================
+   Warm Cream Textured Site Background
+   ========================================================================== */
+
+body.gradient,
+.color-scheme-1.gradient {
+  background-color: #f6f1e7;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(255, 250, 240, 0.85) 0%, transparent 55%),
+    radial-gradient(at 85% 20%, rgba(239, 229, 210, 0.55) 0%, transparent 50%),
+    radial-gradient(at 50% 90%, rgba(242, 232, 214, 0.5) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 180px 180px;
+  background-attachment: fixed;
+}
+
+
