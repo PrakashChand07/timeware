@@ -1,0 +1,983 @@
+{%- liquid
+  assign bs_collection = section.settings.collection
+  if bs_collection == blank
+    assign bs_collection = collections.all
+  endif
+  assign bs_limit = section.settings.products_limit | default: 8
+  assign bs_products = bs_collection.products
+  assign shop_initials = shop.name | slice: 0, 2 | upcase
+  assign brand_handle = shop.name | handleize
+-%}
+
+<section
+  id="bestseller-stories-{{ section.id }}"
+  class="bs-stories-section"
+  data-bs-autoplay="{{ section.settings.autoplay }}"
+  data-bs-speed="{{ section.settings.autoplay_speed | default: 5 | times: 1000 }}"
+  style="
+    --bs-pad-top: {{ section.settings.padding_top }}px;
+    --bs-pad-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="bs-stories__inner page-width">
+    <!-- Header row -->
+    <div class="bs-stories__header">
+      <div class="bs-stories__header-left">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="bs-stories__eyebrow">
+            <span class="bs-stories__eyebrow-dot" aria-hidden="true"></span>
+            {{ section.settings.eyebrow | escape }}
+          </span>
+        {%- endif -%}
+        <h2 class="bs-stories__heading">
+          {{ section.settings.heading_prefix | escape }}
+          {%- if section.settings.heading_accent != blank -%}
+            <span class="bs-stories__heading-accent"> {{ section.settings.heading_accent | escape }}</span>
+          {%- endif -%}
+        </h2>
+        {%- if section.settings.description != blank -%}
+          <p class="bs-stories__desc">{{ section.settings.description | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="bs-stories__header-right">
+        <div class="bs-stories__nav-arrows">
+          <button
+            type="button"
+            class="bs-stories__arrow"
+            data-bs-prev
+            aria-label="Previous best seller"
+          >
+            &larr;
+          </button>
+          <button
+            type="button"
+            class="bs-stories__arrow"
+            data-bs-next
+            aria-label="Next best seller"
+          >
+            &rarr;
+          </button>
+        </div>
+        {%- if section.settings.cta_label != blank -%}
+          <a
+            href="{{ section.settings.cta_link | default: bs_collection.url | default: '/collections/all' }}"
+            class="bs-stories__cta"
+          >
+            <span>{{ section.settings.cta_label | escape }}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Circular story avatar bubbles -->
+    {%- if bs_products.size > 0 -%}
+      <div class="bs-stories__avatars" role="tablist" aria-label="Best sellers stories">
+        {%- for product in bs_products limit: bs_limit -%}
+          <button
+            type="button"
+            class="bs-stories__avatar{% if forloop.first %} is-active{% endif %}"
+            data-bs-avatar
+            data-index="{{ forloop.index0 }}"
+            role="tab"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          >
+            <span class="bs-stories__avatar-ring">
+              <span class="bs-stories__avatar-img">
+                {%- if product.featured_media -%}
+                  <img
+                    src="{{ product.featured_media | image_url: width: 160 }}"
+                    alt="{{ product.title | escape }}"
+                    loading="lazy"
+                    width="80"
+                    height="80"
+                  >
+                {%- else -%}
+                  {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </span>
+              <span class="bs-stories__rank-badge">#{{ forloop.index }}</span>
+            </span>
+            <span class="bs-stories__avatar-label">{{ product.vendor | default: shop.name | truncate: 12 }}</span>
+          </button>
+        {%- endfor -%}
+      </div>
+
+      <!-- Horizontal story cards track -->
+      <div class="bs-stories__viewport" data-bs-viewport>
+        <div class="bs-stories__track" data-bs-track>
+          {%- for product in bs_products limit: bs_limit -%}
+            {%- assign theme_idx = forloop.index0 | modulo: 6 -%}
+            {%- assign discount_pct = 0 -%}
+            {%- if product.compare_at_price > product.price -%}
+              {%- assign discount_pct = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+            {%- endif -%}
+            <article
+              class="bs-stories__card bs-stories__card--theme-{{ theme_idx }}{% if forloop.first %} is-active{% endif %}"
+              data-bs-card
+              data-index="{{ forloop.index0 }}"
+            >
+              <!-- Story progress bar -->
+              <div class="bs-stories__progress-bars" aria-hidden="true">
+                {%- for bar in (1..5) -%}
+                  <span class="bs-stories__progress-seg{% if forloop.index == 1 %} is-current{% endif %}">
+                    <span class="bs-stories__progress-fill"></span>
+                  </span>
+                {%- endfor -%}
+              </div>
+
+              <!-- Card top bar -->
+              <div class="bs-stories__card-top">
+                <div class="bs-stories__card-brand">
+                  <span class="bs-stories__brand-circle">{{ shop_initials }}</span>
+                  <span class="bs-stories__brand-handle">{{ brand_handle }}</span>
+                  <span class="bs-stories__brand-rank">Best seller #{{ forloop.index }}</span>
+                </div>
+                <button
+                  type="button"
+                  class="bs-stories__pause-btn"
+                  data-bs-pause
+                  aria-label="Pause or play auto slide"
+                  title="Pause / Play"
+                >
+                  <span data-bs-pause-icon>II</span>
+                </button>
+              </div>
+
+              <!-- Watermark background text -->
+              <div class="bs-stories__watermark" aria-hidden="true">{{ shop.name | upcase }}</div>
+
+              <!-- #1 Ribbon & % OFF badge -->
+              {%- if forloop.first -%}
+                <span class="bs-stories__no1-ribbon">&#9733; NO. 1 BEST SELLER</span>
+              {%- endif -%}
+              {%- if discount_pct > 0 -%}
+                <span class="bs-stories__off-badge">{{ discount_pct }}% OFF</span>
+              {%- endif -%}
+
+              <!-- Watch image -->
+              <a href="{{ product.url }}" class="bs-stories__card-media" aria-label="{{ product.title | escape }}">
+                {%- if product.featured_media -%}
+                  <img
+                    src="{{ product.featured_media | image_url: width: 520 }}"
+                    alt="{{ product.title | escape }}"
+                    loading="lazy"
+                    width="400"
+                    height="400"
+                  >
+                {%- else -%}
+                  {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </a>
+
+              <!-- Bottom details -->
+              <div class="bs-stories__card-bottom">
+                {%- if product.vendor != blank -%}
+                  <span class="bs-stories__card-vendor">{{ product.vendor | escape }}</span>
+                {%- endif -%}
+                <a href="{{ product.url }}" class="bs-stories__card-title">
+                  {{ product.title | escape }}
+                </a>
+                <div class="bs-stories__card-prices">
+                  <span class="bs-stories__card-price">{{ product.price | money_without_trailing_zeros }}</span>
+                  {%- if product.compare_at_price > product.price -%}
+                    <s class="bs-stories__card-mrp">{{ product.compare_at_price | money_without_trailing_zeros }}</s>
+                  {%- endif -%}
+                </div>
+                <a href="{{ product.url }}" class="bs-stories__shop-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                  </svg>
+                  <span>SHOP NOW</span>
+                </a>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .bs-stories-section {
+    padding-top: var(--bs-pad-top, 48px);
+    padding-bottom: var(--bs-pad-bottom, 48px);
+    overflow: hidden;
+  }
+
+  /* Header */
+  .bs-stories__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2.4rem;
+    flex-wrap: wrap;
+  }
+
+  .bs-stories__header-left {
+    text-align: left;
+    max-width: 64rem;
+  }
+
+  .bs-stories__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #5f5a52;
+    margin-bottom: 0.9rem;
+  }
+
+  .bs-stories__eyebrow-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #105063;
+    display: inline-block;
+  }
+
+  .bs-stories__heading {
+    margin: 0 0 0.8rem;
+    font-size: clamp(2.8rem, 3.6vw, 4.2rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: #1b222a;
+  }
+
+  .bs-stories__heading-accent {
+    background: linear-gradient(90deg, #105063 0%, #1ca68d 60%, #c8964e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bs-stories__desc {
+    margin: 0;
+    font-size: 1.48rem;
+    color: #6b655c;
+    line-height: 1.5;
+  }
+
+  .bs-stories__header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .bs-stories__nav-arrows {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .bs-stories__arrow {
+    width: 4.2rem;
+    height: 4.2rem;
+    border-radius: 50%;
+    border: 1px solid rgba(27, 34, 42, 0.14);
+    background: #ffffff;
+    color: #1b222a;
+    font-size: 1.7rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(27, 34, 42, 0.05);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .bs-stories__arrow:hover {
+    background: #105063;
+    border-color: #105063;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .bs-stories__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 4.2rem;
+    padding: 0 2rem;
+    border-radius: 999px;
+    background: #1b222a;
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+  }
+
+  .bs-stories__cta:hover {
+    background: #105063;
+    transform: translateY(-1px);
+  }
+
+  /* Circular avatar story bubbles */
+  .bs-stories__avatars {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.8rem;
+    overflow-x: auto;
+    padding: 0.4rem 0.2rem 1.8rem;
+    margin-bottom: 1rem;
+    scrollbar-width: none;
+  }
+
+  .bs-stories__avatars::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bs-stories__avatar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+
+  .bs-stories__avatar-ring {
+    position: relative;
+    width: 7.4rem;
+    height: 7.4rem;
+    border-radius: 50%;
+    padding: 3px;
+    background: rgba(27, 34, 42, 0.14);
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+
+  .bs-stories__avatar.is-active .bs-stories__avatar-ring {
+    background: linear-gradient(135deg, #105063 0%, #1ca68d 50%, #d4a962 100%);
+    transform: scale(1.06);
+  }
+
+  .bs-stories__avatar:hover .bs-stories__avatar-ring {
+    transform: scale(1.04);
+  }
+
+  .bs-stories__avatar-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2.5px solid #faf7f1;
+    background: #f0ebe0;
+  }
+
+  .bs-stories__avatar-img img,
+  .bs-stories__avatar-img .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bs-stories__rank-badge {
+    position: absolute;
+    bottom: -0.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #6c6a66;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.32rem 0.65rem;
+    border-radius: 0.45rem;
+    border: 1.5px solid #faf7f1;
+    white-space: nowrap;
+  }
+
+  .bs-stories__avatar.is-active .bs-stories__rank-badge {
+    background: #105063;
+  }
+
+  .bs-stories__avatar-label {
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: #4f4a42;
+    max-width: 8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bs-stories__avatar.is-active .bs-stories__avatar-label {
+    color: #1b222a;
+    font-weight: 700;
+  }
+
+  /* Horizontal story cards carousel */
+  .bs-stories__viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 0.6rem 0.2rem 1.2rem;
+    scrollbar-width: none;
+  }
+
+  .bs-stories__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bs-stories__track {
+    display: flex;
+    gap: 1.8rem;
+    align-items: stretch;
+  }
+
+  .bs-stories__card {
+    position: relative;
+    flex: 0 0 28rem;
+    min-height: 49rem;
+    border-radius: 1.8rem;
+    padding: 1.2rem 1.4rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    scroll-snap-align: start;
+    color: #ffffff;
+    border: 2.5px solid transparent;
+    box-shadow: 0 10px 26px rgba(27, 34, 42, 0.14);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .bs-stories__card.is-active {
+    border-color: #1ca68d;
+    box-shadow: 0 14px 34px rgba(16, 80, 99, 0.26);
+  }
+
+  .bs-stories__card:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Card gradient color themes */
+  .bs-stories__card--theme-0 {
+    background: linear-gradient(165deg, #1b5c6e 0%, #5ea8a7 48%, #0e4756 100%);
+  }
+  .bs-stories__card--theme-1 {
+    background: linear-gradient(165deg, #5d1725 0%, #94444e 48%, #340b13 100%);
+  }
+  .bs-stories__card--theme-2 {
+    background: linear-gradient(165deg, #103d34 0%, #3d8474 48%, #0c2b24 100%);
+  }
+  .bs-stories__card--theme-3 {
+    background: linear-gradient(165deg, #5e4030 0%, #b1866c 48%, #352116 100%);
+  }
+  .bs-stories__card--theme-4 {
+    background: linear-gradient(165deg, #102a5c 0%, #3b63a8 48%, #0a1a3a 100%);
+  }
+  .bs-stories__card--theme-5 {
+    background: linear-gradient(165deg, #27262c 0%, #5e5c66 48%, #151419 100%);
+  }
+
+  /* Top story progress bars */
+  .bs-stories__progress-bars {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4rem;
+    position: relative;
+    z-index: 3;
+    margin-bottom: 1rem;
+  }
+
+  .bs-stories__progress-seg {
+    height: 2.5px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.28);
+    overflow: hidden;
+    display: block;
+  }
+
+  .bs-stories__progress-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 99px;
+  }
+
+  .bs-stories__card.is-active .bs-stories__progress-seg.is-current .bs-stories__progress-fill {
+    animation: bs-progress-fill var(--bs-anim-ms, 5000ms) linear infinite;
+  }
+
+  .bs-stories-section.is-paused .bs-stories__progress-fill {
+    animation-play-state: paused !important;
+  }
+
+  @keyframes bs-progress-fill {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+
+  /* Card top bar */
+  .bs-stories__card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    position: relative;
+    z-index: 3;
+  }
+
+  .bs-stories__card-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+
+  .bs-stories__brand-circle {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #105063;
+    font-size: 1rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .bs-stories__brand-handle {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .bs-stories__brand-rank {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.78);
+    white-space: nowrap;
+  }
+
+  .bs-stories__pause-btn {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(0, 0, 0, 0.28);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+  }
+
+  .bs-stories__card.is-active .bs-stories__pause-btn,
+  .bs-stories__card:hover .bs-stories__pause-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .bs-stories__pause-btn:hover {
+    background: rgba(0, 0, 0, 0.48);
+  }
+
+  /* Watermark text behind watch */
+  .bs-stories__watermark {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5.8rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.14);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* No.1 ribbon & % OFF badge */
+  .bs-stories__no1-ribbon {
+    position: absolute;
+    top: 8.6rem;
+    left: 1.2rem;
+    z-index: 4;
+    background: #d9a74a;
+    color: #1c1608;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 0.45rem 0.9rem;
+    border-radius: 0.45rem;
+    transform: rotate(-6deg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    pointer-events: none;
+  }
+
+  .bs-stories__off-badge {
+    position: absolute;
+    top: 10.6rem;
+    right: 1.2rem;
+    z-index: 4;
+    background: #ffffff;
+    color: #1b222a;
+    font-size: 1.2rem;
+    font-weight: 800;
+    padding: 0.5rem 0.95rem;
+    border-radius: 0.7rem;
+    transform: rotate(6deg);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+  }
+
+  /* Card watch image */
+  .bs-stories__card-media {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    padding: 1.8rem 0.8rem 1rem;
+    text-decoration: none;
+  }
+
+  .bs-stories__card-media img,
+  .bs-stories__card-media .placeholder-svg {
+    width: 100%;
+    max-width: 22rem;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 1.2rem;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    transition: transform 0.35s ease;
+  }
+
+  .bs-stories__card:hover .bs-stories__card-media img {
+    transform: scale(1.04);
+  }
+
+  /* Card bottom details */
+  .bs-stories__card-bottom {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    text-align: left;
+  }
+
+  .bs-stories__card-vendor {
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .bs-stories__card-title {
+    font-size: 1.48rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #ffffff;
+    text-decoration: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .bs-stories__card-prices {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin: 0.35rem 0 0.7rem;
+  }
+
+  .bs-stories__card-price {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .bs-stories__card-mrp {
+    font-size: 1.22rem;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .bs-stories__shop-btn {
+    width: 100%;
+    min-height: 4.1rem;
+    border-radius: 0.85rem;
+    background: #ffffff;
+    color: #105063;
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .bs-stories__shop-btn:hover {
+    background: #105063;
+    color: #ffffff;
+  }
+
+  /* Responsive */
+  @media screen and (max-width: 749px) {
+    .bs-stories__header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.4rem;
+    }
+
+    .bs-stories__card {
+      flex: 0 0 24rem;
+      min-height: 43rem;
+    }
+
+    .bs-stories__avatar-ring {
+      width: 6.2rem;
+      height: 6.2rem;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    function initBestSellerStories(sectionEl) {
+      if (!sectionEl || sectionEl.dataset.bsInit === '1') return;
+      sectionEl.dataset.bsInit = '1';
+
+      var viewport = sectionEl.querySelector('[data-bs-viewport]');
+      var cards = Array.prototype.slice.call(sectionEl.querySelectorAll('[data-bs-card]'));
+      var avatars = Array.prototype.slice.call(sectionEl.querySelectorAll('[data-bs-avatar]'));
+      var prevBtn = sectionEl.querySelector('[data-bs-prev]');
+      var nextBtn = sectionEl.querySelector('[data-bs-next]');
+      var pauseBtns = Array.prototype.slice.call(sectionEl.querySelectorAll('[data-bs-pause]'));
+
+      if (!viewport || !cards.length) return;
+
+      var total = cards.length;
+      var currentIdx = 0;
+      var isPaused = false;
+      var autoplay = sectionEl.dataset.bsAutoplay === 'true';
+      var speed = parseInt(sectionEl.dataset.bsSpeed || '5000', 10);
+      var timer = null;
+
+      sectionEl.style.setProperty('--bs-anim-ms', speed + 'ms');
+
+      function updatePauseUI() {
+        sectionEl.classList.toggle('is-paused', isPaused);
+        pauseBtns.forEach(function (btn) {
+          var icon = btn.querySelector('[data-bs-pause-icon]');
+          if (icon) icon.textContent = isPaused ? '▶' : 'II';
+        });
+      }
+
+      function goTo(idx, shouldScroll) {
+        currentIdx = ((idx % total) + total) % total;
+        cards.forEach(function (c, i) {
+          c.classList.toggle('is-active', i === currentIdx);
+        });
+        avatars.forEach(function (a, i) {
+          var active = i === currentIdx;
+          a.classList.toggle('is-active', active);
+          a.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (shouldScroll !== false && cards[currentIdx]) {
+          var targetLeft = cards[currentIdx].offsetLeft - viewport.offsetLeft;
+          viewport.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        }
+      }
+
+      function startAuto() {
+        stopAuto();
+        if (!autoplay || isPaused) return;
+        timer = window.setInterval(function () {
+          goTo(currentIdx + 1, true);
+        }, speed);
+      }
+
+      function stopAuto() {
+        if (timer) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          goTo(currentIdx - 1, true);
+          startAuto();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          goTo(currentIdx + 1, true);
+          startAuto();
+        });
+      }
+
+      avatars.forEach(function (a) {
+        a.addEventListener('click', function () {
+          var idx = parseInt(a.dataset.index || '0', 10);
+          goTo(idx, true);
+          startAuto();
+        });
+      });
+
+      pauseBtns.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          isPaused = !isPaused;
+          updatePauseUI();
+          if (isPaused) {
+            stopAuto();
+          } else {
+            startAuto();
+          }
+        });
+      });
+
+      viewport.addEventListener('mouseenter', stopAuto);
+      viewport.addEventListener('mouseleave', startAuto);
+
+      updatePauseUI();
+      goTo(0, false);
+      startAuto();
+    }
+
+    document.querySelectorAll('.bs-stories-section').forEach(initBestSellerStories);
+    document.addEventListener('shopify:section:load', function (e) {
+      var el = e.target.querySelector('.bs-stories-section');
+      if (el) initBestSellerStories(el);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Best Seller Stories",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "BEST SELLERS"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading (main)",
+      "default": "The watches everyone is"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading (highlighted word)",
+      "default": "wearing."
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Subtitle",
+      "default": "Ranked live by what our customers order most. Tap a story."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "label": "Number of watches",
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Shop all best sellers"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-slide stories",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Auto-slide delay",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "Best Seller Stories"
+    }
+  ]
+}
+{% endschema %}
