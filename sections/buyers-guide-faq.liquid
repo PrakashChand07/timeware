@@ -1,0 +1,522 @@
+<section
+  id="buyers-guide-{{ section.id }}"
+  class="bg-faq-section"
+  style="
+    --bgf-pad-top: {{ section.settings.padding_top }}px;
+    --bgf-pad-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="bg-faq__inner page-width">
+    <!-- Left sticky editorial column -->
+    <div class="bg-faq__left">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="bg-faq__eyebrow">
+          <span class="bg-faq__eyebrow-dot" aria-hidden="true"></span>
+          {{ section.settings.eyebrow | escape }}
+        </span>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="bg-faq__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <p class="bg-faq__desc">{{ section.settings.description | escape }}</p>
+      {%- endif -%}
+
+      <div class="bg-faq__stat-grid">
+        <div class="bg-faq__stat-pill">
+          <span class="bg-faq__stat-val">₹1,599 – ₹4,499</span>
+          <span class="bg-faq__stat-label">14+ Styles in Stock</span>
+        </div>
+        <div class="bg-faq__stat-pill bg-faq__stat-pill--accent">
+          <span class="bg-faq__stat-val">Save ₹200</span>
+          <span class="bg-faq__stat-label">Pay Online Prepaid</span>
+        </div>
+        <div class="bg-faq__stat-pill">
+          <span class="bg-faq__stat-val">Free Delivery</span>
+          <span class="bg-faq__stat-label">Across India</span>
+        </div>
+        <div class="bg-faq__stat-pill">
+          <span class="bg-faq__stat-val">COD Available</span>
+          <span class="bg-faq__stat-label">Hand Quality-Checked</span>
+        </div>
+      </div>
+
+      {%- if section.settings.cta_label != blank -%}
+        <a
+          href="{{ section.settings.cta_link | default: '/collections/all' }}"
+          class="bg-faq__cta"
+        >
+          <span>{{ section.settings.cta_label | escape }}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <!-- Right interactive numbered accordion -->
+    <div class="bg-faq__right">
+      <div class="bg-faq__list" data-bgf-list>
+        {%- for block in section.blocks -%}
+          {%- assign num = forloop.index -%}
+          {%- if num < 10 -%}
+            {%- assign num_str = '0' | append: num -%}
+          {%- else -%}
+            {%- assign num_str = num -%}
+          {%- endif -%}
+          <div
+            class="bg-faq__item{% if forloop.first %} is-open{% endif %}"
+            data-bgf-item
+            {{ block.shopify_attributes }}
+          >
+            <button
+              type="button"
+              class="bg-faq__trigger"
+              data-bgf-trigger
+              aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              <span class="bg-faq__num">{{ num_str }}</span>
+              <span class="bg-faq__question">{{ block.settings.question | escape }}</span>
+              <span class="bg-faq__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="bg-faq__panel" data-bgf-panel>
+              <div class="bg-faq__answer">
+                {{ block.settings.answer }}
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bg-faq-section {
+    padding-top: var(--bgf-pad-top, 56px);
+    padding-bottom: var(--bgf-pad-bottom, 64px);
+  }
+
+  .bg-faq__inner {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.35fr);
+    gap: 5rem;
+    align-items: start;
+  }
+
+  /* Left sticky editorial copy */
+  .bg-faq__left {
+    position: sticky;
+    top: 3rem;
+    text-align: left;
+  }
+
+  .bg-faq__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: rgba(16, 80, 99, 0.08);
+    color: #105063;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    margin-bottom: 1.6rem;
+  }
+
+  .bg-faq__eyebrow-dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #105063;
+    display: inline-block;
+  }
+
+  .bg-faq__heading {
+    margin: 0 0 1.4rem;
+    font-size: clamp(2.8rem, 3.2vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #1b222a;
+  }
+
+  .bg-faq__desc {
+    margin: 0 0 2.2rem;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: #5c574f;
+  }
+
+  .bg-faq__stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 0 2.4rem;
+  }
+
+  .bg-faq__stat-pill {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.2rem 1.35rem;
+    background: #ffffff;
+    border: 1px solid rgba(16, 80, 99, 0.14);
+    border-radius: 1rem;
+    box-shadow: 0 3px 12px rgba(27, 34, 42, 0.04);
+  }
+
+  .bg-faq__stat-pill--accent {
+    background: linear-gradient(135deg, #105063 0%, #0b3b4a 100%);
+    border-color: #105063;
+    box-shadow: 0 8px 20px rgba(16, 80, 99, 0.22);
+  }
+
+  .bg-faq__stat-val {
+    font-size: 1.48rem;
+    font-weight: 700;
+    color: #105063;
+    line-height: 1.2;
+  }
+
+  .bg-faq__stat-pill--accent .bg-faq__stat-val {
+    color: #f5d89e;
+  }
+
+  .bg-faq__stat-label {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #6b655c;
+    line-height: 1.25;
+  }
+
+  .bg-faq__stat-pill--accent .bg-faq__stat-label {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .bg-faq__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 4.5rem;
+    padding: 0 2.2rem;
+    border-radius: 999px;
+    background: #105063;
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(16, 80, 99, 0.2);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .bg-faq__cta:hover {
+    background: #0b3b4a;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(16, 80, 99, 0.26);
+  }
+
+  /* Right accordion */
+  .bg-faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .bg-faq__item {
+    background: #ffffff;
+    border: 1px solid rgba(16, 80, 99, 0.12);
+    border-left: 3px solid transparent;
+    border-radius: 1.2rem;
+    box-shadow: 0 3px 14px rgba(27, 34, 42, 0.04);
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .bg-faq__item:hover {
+    border-color: rgba(16, 80, 99, 0.26);
+  }
+
+  .bg-faq__item.is-open {
+    border-color: rgba(16, 80, 99, 0.22);
+    border-left: 3.5px solid #105063;
+    box-shadow: 0 10px 26px rgba(16, 80, 99, 0.09);
+  }
+
+  .bg-faq__trigger {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 1.8rem 2rem;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .bg-faq__num {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #b08a47;
+    min-width: 2.2rem;
+  }
+
+  .bg-faq__question {
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #1b222a;
+  }
+
+  .bg-faq__icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: rgba(16, 80, 99, 0.08);
+    color: #105063;
+    font-size: 1.9rem;
+    font-weight: 400;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .bg-faq__item.is-open .bg-faq__icon {
+    transform: rotate(45deg);
+    background: #105063;
+    color: #ffffff;
+  }
+
+  .bg-faq__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+
+  .bg-faq__item.is-open .bg-faq__panel {
+    grid-template-rows: 1fr;
+  }
+
+  .bg-faq__answer {
+    overflow: hidden;
+    padding: 0 2rem 0 5.6rem;
+    font-size: 1.42rem;
+    line-height: 1.65;
+    color: #5c574f;
+    text-align: left;
+  }
+
+  .bg-faq__item.is-open .bg-faq__answer {
+    padding-bottom: 1.9rem;
+  }
+
+  .bg-faq__answer p {
+    margin: 0;
+  }
+
+  .bg-faq__answer a {
+    color: #105063;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Responsive */
+  @media screen and (max-width: 989px) {
+    .bg-faq__inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .bg-faq__left {
+      position: static;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .bg-faq__trigger {
+      padding: 1.4rem 1.4rem;
+      gap: 1rem;
+    }
+
+    .bg-faq__question {
+      font-size: 1.4rem;
+    }
+
+    .bg-faq__answer {
+      padding: 0 1.4rem 0 4.6rem;
+      font-size: 1.35rem;
+    }
+
+    .bg-faq__item.is-open .bg-faq__answer {
+      padding-bottom: 1.5rem;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    function initBuyersGuideFaq(sectionEl) {
+      if (!sectionEl || sectionEl.dataset.bgfInit === '1') return;
+      sectionEl.dataset.bgfInit = '1';
+
+      var items = Array.prototype.slice.call(sectionEl.querySelectorAll('[data-bgf-item]'));
+      items.forEach(function (item) {
+        var trigger = item.querySelector('[data-bgf-trigger]');
+        if (!trigger) return;
+        trigger.addEventListener('click', function () {
+          var willOpen = !item.classList.contains('is-open');
+          items.forEach(function (other) {
+            other.classList.remove('is-open');
+            var btn = other.querySelector('[data-bgf-trigger]');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          });
+          if (willOpen) {
+            item.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll('.bg-faq-section').forEach(initBuyersGuideFaq);
+    document.addEventListener('shopify:section:load', function (e) {
+      var el = e.target.querySelector('.bg-faq-section');
+      if (el) initBuyersGuideFaq(el);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Buyer's Guide FAQ",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "BUYER'S GUIDE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Everything you should know before you buy."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Time Ware curates quality-checked steel sports watches, chronographs, automatics, and classic dial styles — delivered free across India with COD and prepaid savings."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Shop all watches"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Buyer's Guide FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What kind of watches does Time Ware offer?",
+            "answer": "<p>We stock steel sports watches, chronographs, skeleton dials, classic dress watches, and digital everyday styles — every piece is quality-checked by hand before shipping.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is the price range and are there prepaid offers?",
+            "answer": "<p>Our watches are priced affordably with free shipping across India. Choosing prepaid payment at checkout unlocks an instant extra discount on your order.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is Cash on Delivery (COD) available across India?",
+            "answer": "<p>Yes! Cash on Delivery is available on serviceable PIN codes across India. You can also pay securely using UPI, debit/credit card, or net banking.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Orders are dispatched within 24 hours and typically delivered in 5–7 working days across India. Tracking details are shared as soon as your watch ships.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which watch style is best for daily or office wear?",
+            "answer": "<p>For everyday wear, steel-bracelet sports watches and lightweight digital styles are tough and versatile. For office or formal outfits, a slim blue or black dial works best. <a href=\"/collections/all\">See all styles</a>.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if my watch arrives damaged?",
+            "answer": "<p>Reach out to our support team within 7 days of delivery with your order number and a few photos — we will arrange a hassle-free replacement right away.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
