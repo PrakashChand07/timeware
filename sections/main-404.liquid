@@ -1,23 +1,176 @@
-<style type="text/css">
-  .template-404 .title + * {
-    margin-top: 1rem;
+<section class="tw-404">
+  <div class="page-width">
+    <div class="tw-404__card">
+      <!-- Subtle minimalist clock dial graphic -->
+      <div class="tw-404__dial" aria-hidden="true">
+        <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="54" stroke="#105063" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="46" stroke="#105063" stroke-opacity="0.12" stroke-width="1"/>
+          <line x1="60" y1="10" x2="60" y2="18" stroke="#105063" stroke-width="2" stroke-linecap="round"/>
+          <line x1="60" y1="102" x2="60" y2="110" stroke="#105063" stroke-width="2" stroke-linecap="round"/>
+          <line x1="10" y1="60" x2="18" y2="60" stroke="#105063" stroke-width="2" stroke-linecap="round"/>
+          <line x1="102" y1="60" x2="110" y2="60" stroke="#105063" stroke-width="2" stroke-linecap="round"/>
+          <line x1="60" y1="60" x2="42" y2="44" stroke="#171a1d" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="60" y1="60" x2="82" y2="44" stroke="#105063" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="3.5" fill="#d4a962"/>
+        </svg>
+      </div>
+
+      <span class="tw-404__code">ERROR 404</span>
+      <h1 class="tw-404__title">Looks like this page is off the clock.</h1>
+      <p class="tw-404__sub">
+        The link you followed may be broken or the watch may have moved. Head back home or explore our current collection.
+      </p>
+
+      <div class="tw-404__actions">
+        <a href="{{ routes.root_url }}" class="tw-404__btn tw-404__btn--primary">Back to Home</a>
+        <a href="/collections/all" class="tw-404__btn tw-404__btn--outline">Browse All Watches</a>
+      </div>
+
+      <div class="tw-404__links">
+        <a href="/collections/new-collection">New Arrivals</a>
+        <a href="/collections/popular-collection">Best Sellers</a>
+        <a href="/pages/contact">Contact Support</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tw-404 {
+    padding: 5.4rem 0 6.4rem;
   }
 
-  @media screen and (min-width: 750px) {
-    .template-404 .title + * {
-      margin-top: 2rem;
+  .tw-404__card {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 4.8rem 3.4rem;
+    background: #ffffff;
+    border: 1px solid rgba(23, 26, 29, 0.1);
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .tw-404__dial {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.8rem;
+  }
+
+  .tw-404__code {
+    display: inline-block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #105063;
+    margin-bottom: 1rem;
+  }
+
+  .tw-404__title {
+    margin: 0 0 1.2rem;
+    font-size: clamp(2.4rem, 3.2vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #171a1d;
+  }
+
+  .tw-404__sub {
+    margin: 0 auto 2.8rem;
+    max-width: 44rem;
+    font-size: 1.45rem;
+    line-height: 1.65;
+    color: #5c5852;
+  }
+
+  .tw-404__actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-bottom: 2.6rem;
+  }
+
+  .tw-404__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 4.6rem;
+    padding: 0 2.4rem;
+    border-radius: 4px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .tw-404__btn--primary {
+    background: #105063;
+    color: #ffffff;
+    border: 1px solid #105063;
+  }
+
+  .tw-404__btn--primary:hover {
+    background: #0b3b4a;
+    border-color: #0b3b4a;
+  }
+
+  .tw-404__btn--outline {
+    background: #faf7f1;
+    color: #171a1d;
+    border: 1px solid rgba(23, 26, 29, 0.22);
+  }
+
+  .tw-404__btn--outline:hover {
+    border-color: #105063;
+    color: #105063;
+  }
+
+  .tw-404__links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(23, 26, 29, 0.1);
+  }
+
+  .tw-404__links a {
+    font-size: 1.28rem;
+    font-weight: 500;
+    color: #55524c;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .tw-404__links a:hover {
+    color: #105063;
+    border-color: #105063;
+  }
+
+  @media screen and (max-width: 599px) {
+    .tw-404 {
+      padding: 3rem 0 4rem;
+    }
+
+    .tw-404__card {
+      padding: 3.2rem 2rem;
+    }
+
+    .tw-404__btn {
+      width: 100%;
     }
   }
 </style>
 
-<div class="template-404 page-width page-margin center">
-  <p>
-    {{ 'templates.404.subtext' | t }}
-  </p>
-  <h1 class="title">
-    {{ 'templates.404.title' | t }}
-  </h1>
-  <a href="{{ routes.all_products_collection_url }}" class="button">
-    {{ 'general.continue_shopping' | t }}
-  </a>
-</div>
+{% schema %}
+{
+  "name": "404 Page",
+  "settings": []
+}
+{% endschema %}

@@ -143,6 +143,8 @@
     position: relative;
     z-index: 2;
     text-align: left;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .tw-chero__crumbs {
@@ -314,28 +316,93 @@
   }
 
   @media screen and (max-width: 989px) {
+    .tw-chero {
+      padding: 1rem 0 1.6rem;
+    }
+
     .tw-chero__card {
-      grid-template-columns: 1fr;
-      padding: 2.6rem 2rem;
-      gap: 2.2rem;
-      border-radius: 1.6rem;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 2rem 1.6rem 1.8rem;
+      gap: 1.6rem;
+      border-radius: 1.5rem;
+    }
+
+    .tw-chero__crumbs {
+      font-size: 1.04rem;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .tw-chero__eyebrow {
+      display: flex;
+      font-size: 0.96rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .tw-chero__title {
+      font-size: 2.4rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .tw-chero__sub {
+      font-size: 1.28rem;
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .tw-chero__meta {
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .tw-chero__pill {
+      font-size: 0.98rem;
+      padding: 0.36rem 0.8rem;
+    }
+
+    .tw-chero__switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .tw-chero__chip {
+      font-size: 1.05rem;
+      padding: 0.4rem 1rem;
     }
 
     .tw-chero__visual {
-      height: 19rem;
+      display: flex;
+      height: 13.5rem;
+      margin-top: 0.2rem;
     }
 
     .tw-chero__fan-card {
-      width: 13rem;
-      height: 13rem;
+      width: 10.4rem;
+      height: 10.4rem;
+      border-radius: 1.1rem;
     }
 
     .tw-chero__fan-card--1 {
-      transform: translate(-6.5rem, 1.2rem) rotate(-10deg) scale(0.85);
+      transform: translate(-5.6rem, 0.8rem) rotate(-10deg) scale(0.86);
+    }
+
+    .tw-chero__fan-card--2 {
+      transform: translate(0, -0.4rem) rotate(0deg) scale(1.04);
     }
 
     .tw-chero__fan-card--3 {
-      transform: translate(6.5rem, 1.4rem) rotate(10deg) scale(0.85);
+      transform: translate(5.6rem, 1rem) rotate(10deg) scale(0.86);
+    }
+
+    .tw-chero__fan-card--solo {
+      width: 12.5rem;
+      height: 12.5rem;
     }
   }
 </style>

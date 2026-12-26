@@ -122,39 +122,38 @@
       </form>
     </div>
   </div>
+</header>
 
-  <!-- Mobile Slide Drawer -->
-  <div class="tw-hdr__drawer" data-twh-drawer aria-hidden="true">
-    <div class="tw-hdr__drawer-backdrop" data-twh-close></div>
-    <div class="tw-hdr__drawer-panel">
-      <div class="tw-hdr__drawer-head">
-        <span class="tw-hdr__logo-text">{{ shop.name | escape }}</span>
-        <button type="button" class="tw-hdr__drawer-close" data-twh-close aria-label="Close menu">&times;</button>
-      </div>
-      <ul class="tw-hdr__drawer-links" role="list">
-        {%- if main_menu != blank and main_menu.links.size > 0 -%}
-          {%- for link in main_menu.links -%}
-            <li>
-              <a href="{{ link.url }}" class="{% if link.active %}is-active{% endif %}">
-                {{ link.title | escape }}
-              </a>
-            </li>
-          {%- endfor -%}
-        {%- else -%}
-          <li><a href="/">Home</a></li>
-          <li><a href="/collections/all">All Watches</a></li>
-          <li><a href="/collections/new-collection">New Arrivals</a></li>
-          <li><a href="/collections/popular-collection">Best Sellers</a></li>
-          <li><a href="/pages/contact">Contact</a></li>
-        {%- endif -%}
-      </ul>
-      <div class="tw-hdr__drawer-foot">
-        <a href="{{ routes.account_url }}" class="tw-hdr__drawer-cta">My Account</a>
-        <a href="/collections/all" class="tw-hdr__drawer-cta tw-hdr__drawer-cta--primary">Shop All Watches</a>
-      </div>
+<!-- Mobile Slide Drawer (placed outside sticky backdrop-filter header so position: fixed covers full screen) -->
+<div class="tw-hdr__drawer" id="tw-drawer-{{ section.id }}" data-twh-drawer aria-hidden="true">
+  <div class="tw-hdr__drawer-backdrop" data-twh-close></div>
+  <div class="tw-hdr__drawer-panel">
+    <div class="tw-hdr__drawer-head">
+      <span class="tw-hdr__logo-text">{{ shop.name | escape }}</span>
+      <button type="button" class="tw-hdr__drawer-close" data-twh-close aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="tw-hdr__drawer-links" role="list">
+      {%- if main_menu != blank and main_menu.links.size > 0 -%}
+        {%- for link in main_menu.links -%}
+          <li>
+            <a href="{{ link.url }}" class="{% if link.active %}is-active{% endif %}">
+              {{ link.title | escape }}
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        <li><a href="/">Home</a></li>
+        <li><a href="/collections/all">All Watches</a></li>
+        <li><a href="/collections/new-collection">New Arrivals</a></li>
+        <li><a href="/collections/popular-collection">Best Sellers</a></li>
+        <li><a href="/pages/contact">Contact</a></li>
+      {%- endif -%}
+    </ul>
+    <div class="tw-hdr__drawer-foot">
+      <a href="/collections/all" class="tw-hdr__drawer-cta tw-hdr__drawer-cta--primary">Shop All Watches</a>
     </div>
   </div>
-</header>
+</div>
 
 <style>
   .tw-hdr {
@@ -388,36 +387,48 @@
   /* Mobile drawer */
   .tw-hdr__drawer {
     position: fixed;
-    inset: 0;
-    z-index: 100;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 9999;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.25s ease;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
   }
 
   .tw-hdr__drawer.is-open {
     pointer-events: auto;
     opacity: 1;
+    visibility: visible;
   }
 
   .tw-hdr__drawer-backdrop {
+    display: block !important;
     position: absolute;
     inset: 0;
-    background: rgba(12, 11, 9, 0.5);
+    background: rgba(12, 11, 9, 0.58);
     backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
   }
 
   .tw-hdr__drawer-panel {
     position: relative;
-    width: min(32rem, 86vw);
+    z-index: 2;
+    width: min(32rem, 84vw);
     height: 100%;
-    background: #faf7f1;
+    background: #faf7f1 !important;
     padding: 2rem;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
     transform: translateX(-100%);
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.18);
+    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.28);
   }
 
   .tw-hdr__drawer.is-open .tw-hdr__drawer-panel {
@@ -527,8 +538,8 @@
     if (!hdr) return;
 
     var openBtn = hdr.querySelector('[data-twh-open]');
-    var drawer = hdr.querySelector('[data-twh-drawer]');
-    var closeBtns = hdr.querySelectorAll('[data-twh-close]');
+    var drawer = document.getElementById('tw-drawer-{{ section.id }}');
+    var closeBtns = drawer ? drawer.querySelectorAll('[data-twh-close]') : [];
     var searchToggle = hdr.querySelector('[data-twh-search-toggle]');
     var searchBar = hdr.querySelector('[data-twh-search-bar]');
     var searchClose = hdr.querySelector('[data-twh-search-close]');
@@ -539,6 +550,7 @@
         drawer.classList.add('is-open');
         drawer.setAttribute('aria-hidden', 'false');
         openBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
       });
     }
 
@@ -549,6 +561,7 @@
           drawer.setAttribute('aria-hidden', 'true');
         }
         if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
       });
     });
 
