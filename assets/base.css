@@ -4423,6 +4423,215 @@ details-disclosure > details {
 }
 
 /* ==========================================================================
+   Modern Frosted Glass Header
+   ========================================================================== */
+
+.header-wrapper {
+  background: rgba(250, 247, 241, 0.88) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(16, 80, 99, 0.1) !important;
+  box-shadow: 0 4px 20px rgba(27, 34, 42, 0.04);
+}
+
+.header__heading-logo {
+  border-radius: 0.6rem;
+  transition: opacity 0.2s ease;
+}
+
+.header__heading-link:hover .header__heading-logo {
+  opacity: 0.88;
+}
+
+.header__menu-item {
+  font-size: 1.38rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em;
+  color: #1b222a !important;
+  padding: 0.8rem 1.2rem !important;
+  position: relative;
+  text-decoration: none !important;
+  transition: color 0.2s ease;
+}
+
+.header__menu-item span {
+  position: relative;
+  text-decoration: none !important;
+}
+
+.header__menu-item span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: #105063;
+  border-radius: 99px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header__menu-item:hover {
+  color: #105063 !important;
+}
+
+.header__menu-item:hover span::after,
+.header__active-menu-item::after {
+  transform: scaleX(1) !important;
+}
+
+.header__active-menu-item {
+  color: #105063 !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+.header__icons .header__icon {
+  color: #1b222a;
+  border-radius: 50%;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.header__icons .header__icon:hover {
+  background: rgba(16, 80, 99, 0.08);
+  color: #105063;
+}
+
+.cart-count-bubble {
+  background: #105063 !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(16, 80, 99, 0.3);
+}
+
+/* ==========================================================================
+   Modern Dark Luxury Footer (Obsidian + Warm Gold + Deep Teal)
+   ========================================================================== */
+
+footer.footer {
+  background:
+    radial-gradient(circle at 85% 0%, rgba(16, 80, 99, 0.22) 0%, transparent 45%),
+    linear-gradient(180deg, #121518 0%, #090b0d 100%) !important;
+  color: rgba(246, 242, 234, 0.85) !important;
+  border-top: 1px solid rgba(212, 169, 98, 0.25) !important;
+}
+
+.footer-block__heading {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #d4a962 !important;
+  margin-bottom: 1.6rem !important;
+}
+
+.footer-block__details-content,
+.footer-block__details-content p,
+.footer-block__brand-info .rte p {
+  font-size: 1.35rem;
+  line-height: 1.85;
+  color: rgba(246, 242, 234, 0.72) !important;
+}
+
+.footer-block__details-content .list-menu__item--link {
+  color: rgba(246, 242, 234, 0.72) !important;
+  font-size: 1.35rem;
+  padding: 0.45rem 0;
+  text-decoration: none !important;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.footer-block__details-content .list-menu__item--link:hover {
+  color: #ffffff !important;
+  transform: translateX(4px);
+}
+
+.footer-block--newsletter {
+  margin-top: 3.4rem !important;
+  padding-top: 2.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer__newsletter .field {
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(212, 169, 98, 0.3);
+}
+
+.footer__newsletter .field:before,
+.footer__newsletter .field:after {
+  display: none !important;
+}
+
+.footer__newsletter .field__input {
+  background: transparent !important;
+  color: #ffffff !important;
+  font-size: 1.35rem;
+  padding-left: 2rem;
+}
+
+.footer__newsletter .field__label {
+  color: rgba(246, 242, 234, 0.6) !important;
+  left: 2rem;
+}
+
+.footer__newsletter .newsletter-form__button {
+  background: #d4a962 !important;
+  color: #15120c !important;
+  width: 4.8rem !important;
+  height: 100%;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.footer__newsletter .newsletter-form__button:hover {
+  background: #f5d89e !important;
+}
+
+.footer__list-social .list-social__link {
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 169, 98, 0.22);
+  color: #f6f2ea !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.6rem;
+  transition: all 0.2s ease;
+}
+
+.footer__list-social .list-social__link:hover {
+  background: #105063;
+  border-color: #105063;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.footer__content-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding-top: 2rem !important;
+}
+
+.footer__copyright,
+.copyright__content,
+.copyright__content a,
+.policies li a {
+  color: rgba(246, 242, 234, 0.56) !important;
+  font-size: 1.18rem;
+}
+
+.copyright__content a:hover,
+.policies li a:hover {
+  color: #f5d89e !important;
+}
+
+/* ==========================================================================
    Warm Cream Textured Site Background
    ========================================================================== */
 

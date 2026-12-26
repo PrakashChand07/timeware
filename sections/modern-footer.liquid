@@ -1,0 +1,456 @@
+<footer class="tw-footer" id="tw-footer-{{ section.id }}">
+  <div class="tw-footer__inner page-width">
+    <!-- Top Brand + Newsletter Band -->
+    <div class="tw-footer__top">
+      <div class="tw-footer__brand">
+        <a href="{{ routes.root_url }}" class="tw-footer__logo-wrap">
+          <span class="tw-footer__brand-name">{{ shop.name | escape }}</span>
+        </a>
+        <p class="tw-footer__tagline">{{ section.settings.tagline | escape }}</p>
+        <div class="tw-footer__socials">
+          {%- if settings.social_instagram_link != blank -%}
+            <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          {%- endif -%}
+          {%- if settings.social_facebook_link != blank -%}
+            <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          {%- endif -%}
+          {%- if settings.social_youtube_link != blank -%}
+            <a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+          {%- endif -%}
+          <a href="mailto:{{ section.settings.email | escape }}" aria-label="Email">&#9993;</a>
+        </div>
+      </div>
+
+      <div class="tw-footer__newsletter">
+        <span class="tw-footer__kicker">{{ section.settings.newsletter_title | escape }}</span>
+        <p class="tw-footer__nl-sub">{{ section.settings.newsletter_sub | escape }}</p>
+        {%- form 'customer', id: 'TwFooterNewsletter', class: 'tw-footer__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input
+            type="email"
+            name="contact[email]"
+            class="tw-footer__input"
+            placeholder="Your email address"
+            required
+            autocomplete="email"
+            aria-label="Email address"
+          >
+          <button type="submit" class="tw-footer__submit">Subscribe</button>
+        {%- endform -%}
+      </div>
+    </div>
+
+    <div class="tw-footer__divider" aria-hidden="true"></div>
+
+    <!-- Clean 3-column Links & Contact Grid -->
+    <div class="tw-footer__grid">
+      <div class="tw-footer__col">
+        <h3 class="tw-footer__col-title">Shop</h3>
+        <ul class="tw-footer__links" role="list">
+          <li><a href="/collections/all">All Watches</a></li>
+          <li><a href="/collections/new-collection">New Arrivals</a></li>
+          <li><a href="/collections/popular-collection">Best Sellers</a></li>
+          <li><a href="/collections/tissot">Tissot</a></li>
+          <li><a href="/collections/g-shock">G-Shock</a></li>
+          <li><a href="/collections/fossils">Fossil</a></li>
+          <li><a href="/collections/armani">Armani</a></li>
+          <li><a href="/collections/rolex">Rolex</a></li>
+        </ul>
+      </div>
+
+      <div class="tw-footer__col">
+        <h3 class="tw-footer__col-title">Help &amp; Policies</h3>
+        <ul class="tw-footer__links" role="list">
+          <li><a href="/pages/contact">Contact Us</a></li>
+          <li><a href="/search">Search Watches</a></li>
+          <li><a href="/cart">Your Cart</a></li>
+          <li><a href="/policies/shipping-policy">Shipping Policy</a></li>
+          <li><a href="/policies/refund-policy">Returns &amp; Replacement</a></li>
+          <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/policies/terms-of-service">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <div class="tw-footer__col">
+        <h3 class="tw-footer__col-title">Contact</h3>
+        <div class="tw-footer__contact">
+          <a href="mailto:{{ section.settings.email | escape }}" class="tw-footer__contact-link">
+            {{ section.settings.email | escape }}
+          </a>
+          <p>{{ section.settings.hours | escape }}</p>
+          <p>{{ section.settings.location | escape }}</p>
+        </div>
+        <div class="tw-footer__badges">
+          <span>&#10003; Free Delivery</span>
+          <span>&#10003; COD Available</span>
+          <span>&#10003; ₹100 Off Prepaid</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="tw-footer__bottom">
+      <p class="tw-footer__copy">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. All rights reserved.
+      </p>
+      <div class="tw-footer__payments" aria-label="Accepted payments">
+        <span>UPI</span>
+        <span>COD</span>
+        <span>GPay</span>
+        <span>Paytm</span>
+        <span>VISA</span>
+        <span>Mastercard</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .tw-footer {
+    background:
+      radial-gradient(circle at 82% 8%, rgba(16, 80, 99, 0.24) 0%, transparent 45%),
+      radial-gradient(circle at 12% 90%, rgba(212, 169, 98, 0.08) 0%, transparent 45%),
+      #0c0b09;
+    color: rgba(246, 242, 234, 0.85);
+    border-top: 1px solid rgba(212, 169, 98, 0.28);
+    padding: 5.6rem 0 2.8rem;
+  }
+
+  /* Top row */
+  .tw-footer__top {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(280px, 1fr);
+    gap: 4.5rem;
+    align-items: start;
+  }
+
+  .tw-footer__logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.1rem;
+    text-decoration: none;
+    margin-bottom: 1.4rem;
+  }
+
+  .tw-footer__logo-img {
+    height: 4.6rem;
+    width: auto;
+    max-width: 18rem;
+    object-fit: contain;
+    border-radius: 0.7rem;
+    background: #ffffff;
+    padding: 0.45rem 0.8rem;
+    display: block;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .tw-footer__brand-name {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .tw-footer__tagline {
+    margin: 0 0 1.8rem;
+    font-size: 1.38rem;
+    line-height: 1.65;
+    color: rgba(246, 242, 234, 0.65);
+    max-width: 40rem;
+  }
+
+  .tw-footer__socials {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .tw-footer__socials a {
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 169, 98, 0.28);
+    background: rgba(255, 255, 255, 0.04);
+    color: #f5d89e;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .tw-footer__socials a:hover {
+    background: #105063;
+    border-color: #105063;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  /* Newsletter */
+  .tw-footer__kicker {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #d4a962;
+    margin-bottom: 0.6rem;
+  }
+
+  .tw-footer__nl-sub {
+    margin: 0 0 1.4rem;
+    font-size: 1.35rem;
+    color: rgba(246, 242, 234, 0.66);
+  }
+
+  .tw-footer__form {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .tw-footer__input {
+    flex: 1 1 22rem;
+    min-height: 4.5rem;
+    padding: 0 1.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 169, 98, 0.32);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 1.35rem;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .tw-footer__input::placeholder {
+    color: rgba(246, 242, 234, 0.45);
+  }
+
+  .tw-footer__input:focus {
+    border-color: #d4a962;
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .tw-footer__submit {
+    min-height: 4.5rem;
+    padding: 0 2.4rem;
+    border-radius: 999px;
+    border: 0;
+    background: #d4a962;
+    color: #15120c;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .tw-footer__submit:hover {
+    background: #f5d89e;
+    transform: translateY(-1px);
+  }
+
+  /* Divider */
+  .tw-footer__divider {
+    display: block !important;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    margin: 4rem 0 3.6rem;
+  }
+
+  /* 3-column grid */
+  .tw-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.6rem;
+    text-align: left;
+  }
+
+  .tw-footer__col-title {
+    margin: 0 0 1.6rem;
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #d4a962;
+  }
+
+  .tw-footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .tw-footer__links a {
+    font-size: 1.38rem;
+    color: rgba(246, 242, 234, 0.72);
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .tw-footer__links a:hover {
+    color: #ffffff;
+    transform: translateX(4px);
+  }
+
+  .tw-footer__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .tw-footer__contact-link {
+    font-size: 1.42rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .tw-footer__contact-link:hover {
+    color: #f5d89e;
+  }
+
+  .tw-footer__contact p {
+    margin: 0;
+    font-size: 1.32rem;
+    color: rgba(246, 242, 234, 0.65);
+  }
+
+  .tw-footer__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .tw-footer__badges span {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #f5d89e;
+    background: rgba(16, 80, 99, 0.35);
+    border: 1px solid rgba(212, 169, 98, 0.25);
+    border-radius: 999px;
+    padding: 0.4rem 0.95rem;
+  }
+
+  /* Bottom bar */
+  .tw-footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    margin-top: 4rem;
+    padding-top: 2.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .tw-footer__copy {
+    margin: 0;
+    font-size: 1.2rem;
+    color: rgba(246, 242, 234, 0.5);
+  }
+
+  .tw-footer__payments {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .tw-footer__payments span {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: rgba(246, 242, 234, 0.78);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.45rem;
+    padding: 0.35rem 0.75rem;
+  }
+
+  @media screen and (max-width: 899px) {
+    .tw-footer__top {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .tw-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.8rem;
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    .tw-footer {
+      padding: 4.2rem 0 2.4rem;
+    }
+
+    .tw-footer__grid {
+      grid-template-columns: 1fr;
+      gap: 2.4rem;
+    }
+
+    .tw-footer__submit {
+      width: 100%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Modern Luxury Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Brand tagline",
+      "default": "Premium watches for everyday style — hand quality-checked, honestly priced, and delivered free across India."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Newsletter eyebrow",
+      "default": "JOIN THE TIME WARE LIST"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_sub",
+      "label": "Newsletter subtitle",
+      "default": "Get early access to new watch drops & exclusive prepaid offers."
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Contact email",
+      "default": "Timeware.official@gmail.com"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Support hours",
+      "default": "Mon – Fri, 10:00 AM – 5:00 PM IST"
+    },
+    {
+      "type": "text",
+      "id": "location",
+      "label": "Location",
+      "default": "Pan-India Free Delivery"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Modern Luxury Footer"
+    }
+  ]
+}
+{% endschema %}
