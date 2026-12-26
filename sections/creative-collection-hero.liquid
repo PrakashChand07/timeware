@@ -1,0 +1,353 @@
+{%- liquid
+  assign col_handle = collection.handle | downcase
+  assign col_title = collection.title | default: 'All Watches'
+  assign col_count = collection.products_count | default: 0
+
+  assign eyebrow = 'CURATED COLLECTION'
+  assign subtitle = 'Hand quality-checked timepieces delivered free across India with COD and prepaid savings.'
+  if col_handle contains 'women' or col_handle contains 'ladies' or col_handle contains 'female'
+    assign eyebrow = "WOMEN'S COLLECTION"
+    assign subtitle = 'Graceful, versatile silhouettes crafted to elevate everyday wear and special evenings.'
+  elsif col_handle contains 'men' or col_handle contains 'gents'
+    assign eyebrow = "MEN'S COLLECTION"
+    assign subtitle = 'Bold chronographs, steel sports watches, and timeless dress dials engineered for presence.'
+  elsif col_handle == 'all'
+    assign eyebrow = 'THE FULL CATALOG'
+    assign subtitle = 'Explore every Time Ware timepiece — hand quality-checked, honestly priced, and ready to ship.'
+  elsif collection.description != blank
+    assign subtitle = collection.description | strip_html | truncate: 150
+  endif
+-%}
+
+<section class="tw-chero" id="tw-chero-{{ section.id }}">
+  <div class="page-width">
+    <div class="tw-chero__card">
+      <!-- Subtle decorative clock rings -->
+      <svg class="tw-chero__rings" viewBox="0 0 420 420" aria-hidden="true">
+        <circle cx="210" cy="210" r="198" fill="none" stroke="rgba(212,169,98,0.18)" stroke-width="1"/>
+        <circle cx="210" cy="210" r="158" fill="none" stroke="rgba(212,169,98,0.12)" stroke-width="1"/>
+        <circle cx="210" cy="210" r="118" fill="none" stroke="rgba(212,169,98,0.1)" stroke-width="1"/>
+      </svg>
+
+      <!-- Left Copy -->
+      <div class="tw-chero__copy">
+        <div class="tw-chero__crumbs">
+          <a href="{{ routes.root_url }}">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>{{ col_title | escape }}</span>
+        </div>
+
+        <span class="tw-chero__eyebrow">
+          <span class="tw-chero__dot" aria-hidden="true"></span>
+          {{ eyebrow }}
+        </span>
+
+        <h1 class="tw-chero__title">{{ col_title | escape }}</h1>
+        <p class="tw-chero__sub">{{ subtitle | escape }}</p>
+
+        <div class="tw-chero__meta">
+          <span class="tw-chero__pill tw-chero__pill--gold">{{ col_count }} Watches</span>
+          <span class="tw-chero__pill">Free Delivery</span>
+          <span class="tw-chero__pill">COD Available</span>
+          <span class="tw-chero__pill">₹100 Off Prepaid</span>
+        </div>
+
+        <nav class="tw-chero__switcher" aria-label="Quick collections">
+          <a href="/collections/all" class="tw-chero__chip{% if col_handle == 'all' %} is-active{% endif %}">All</a>
+          <a href="/collections/new-collection" class="tw-chero__chip{% if col_handle == 'new-collection' %} is-active{% endif %}">New Arrivals</a>
+          <a href="/collections/popular-collection" class="tw-chero__chip{% if col_handle == 'popular-collection' %} is-active{% endif %}">Best Sellers</a>
+          <a href="/collections/tissot" class="tw-chero__chip{% if col_handle == 'tissot' %} is-active{% endif %}">Tissot</a>
+          <a href="/collections/g-shock" class="tw-chero__chip{% if col_handle == 'g-shock' %} is-active{% endif %}">G-Shock</a>
+          <a href="/collections/fossils" class="tw-chero__chip{% if col_handle == 'fossils' %} is-active{% endif %}">Fossil</a>
+          <a href="/collections/rolex" class="tw-chero__chip{% if col_handle == 'rolex' %} is-active{% endif %}">Rolex</a>
+        </nav>
+      </div>
+
+      <!-- Right Floating Watch Fan -->
+      <div class="tw-chero__visual" aria-hidden="true">
+        {%- if collection.products.size >= 3 -%}
+          {%- for p in collection.products limit: 3 -%}
+            <div class="tw-chero__fan-card tw-chero__fan-card--{{ forloop.index }}">
+              {%- if p.featured_media -%}
+                <img
+                  src="{{ p.featured_media | image_url: width: 380 }}"
+                  alt=""
+                  loading="eager"
+                  width="240"
+                  height="240"
+                >
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- elsif collection.image != blank -%}
+          <div class="tw-chero__fan-card tw-chero__fan-card--solo">
+            <img
+              src="{{ collection.image | image_url: width: 520 }}"
+              alt=""
+              loading="eager"
+              width="320"
+              height="320"
+            >
+          </div>
+        {%- elsif collection.products.first.featured_media -%}
+          <div class="tw-chero__fan-card tw-chero__fan-card--solo">
+            <img
+              src="{{ collection.products.first.featured_media | image_url: width: 520 }}"
+              alt=""
+              loading="eager"
+              width="320"
+              height="320"
+            >
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tw-chero {
+    padding: 1.6rem 0 2.4rem;
+  }
+
+  .tw-chero__card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.85fr);
+    align-items: center;
+    gap: 3rem;
+    padding: 3.6rem 4rem;
+    border-radius: 2.2rem;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 82% 50%, rgba(16, 80, 99, 0.72) 0%, rgba(16, 80, 99, 0.25) 38%, transparent 65%),
+      radial-gradient(circle at 12% 10%, rgba(212, 169, 98, 0.16) 0%, transparent 45%),
+      linear-gradient(135deg, #121518 0%, #0b0d0e 100%);
+    color: #f6f2ea;
+    border: 1px solid rgba(212, 169, 98, 0.24);
+    box-shadow: 0 18px 44px rgba(15, 20, 23, 0.18);
+  }
+
+  .tw-chero__rings {
+    position: absolute;
+    right: -6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42rem;
+    height: 42rem;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .tw-chero__copy {
+    position: relative;
+    z-index: 2;
+    text-align: left;
+  }
+
+  .tw-chero__crumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.15rem;
+    color: rgba(246, 242, 234, 0.56);
+    margin-bottom: 1.2rem;
+  }
+
+  .tw-chero__crumbs a {
+    color: rgba(246, 242, 234, 0.72);
+    text-decoration: none;
+  }
+
+  .tw-chero__crumbs a:hover {
+    color: #f5d89e;
+  }
+
+  .tw-chero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #f5d89e;
+    margin-bottom: 0.9rem;
+  }
+
+  .tw-chero__dot {
+    display: block !important;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #d4a962;
+  }
+
+  .tw-chero__title {
+    margin: 0 0 1rem;
+    font-size: clamp(2.8rem, 3.8vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+  }
+
+  .tw-chero__sub {
+    margin: 0 0 1.8rem;
+    font-size: 1.45rem;
+    line-height: 1.6;
+    color: rgba(246, 242, 234, 0.74);
+    max-width: 52rem;
+  }
+
+  .tw-chero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-bottom: 2rem;
+  }
+
+  .tw-chero__pill {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #f6f2ea;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 0.45rem 1.05rem;
+  }
+
+  .tw-chero__pill--gold {
+    background: rgba(212, 169, 98, 0.2);
+    border-color: rgba(212, 169, 98, 0.5);
+    color: #fae0a8;
+  }
+
+  .tw-chero__switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .tw-chero__chip {
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: rgba(246, 242, 234, 0.8);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 0.55rem 1.35rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .tw-chero__chip:hover {
+    background: rgba(16, 80, 99, 0.65);
+    border-color: #1ca68d;
+    color: #ffffff;
+  }
+
+  .tw-chero__chip.is-active {
+    background: #d4a962;
+    border-color: #d4a962;
+    color: #15120c;
+  }
+
+  /* Right floating watch fan */
+  .tw-chero__visual {
+    position: relative;
+    z-index: 2;
+    height: 27rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tw-chero__fan-card {
+    position: absolute;
+    width: 17.5rem;
+    height: 17.5rem;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    background: #ffffff;
+    border: 2px solid rgba(212, 169, 98, 0.45);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    transition: transform 0.35s ease;
+  }
+
+  .tw-chero__fan-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .tw-chero__fan-card--1 {
+    transform: translate(-8.5rem, 1.8rem) rotate(-10deg) scale(0.86);
+    z-index: 1;
+    opacity: 0.88;
+  }
+
+  .tw-chero__fan-card--2 {
+    transform: translate(0, -0.6rem) rotate(0deg) scale(1.06);
+    z-index: 3;
+    border-color: #d4a962;
+  }
+
+  .tw-chero__fan-card--3 {
+    transform: translate(8.5rem, 2.2rem) rotate(10deg) scale(0.86);
+    z-index: 2;
+    opacity: 0.9;
+  }
+
+  .tw-chero__fan-card--solo {
+    width: 22rem;
+    height: 22rem;
+    transform: rotate(-3deg);
+  }
+
+  .tw-chero__card:hover .tw-chero__fan-card--1 {
+    transform: translate(-10rem, 1.2rem) rotate(-12deg) scale(0.88);
+  }
+
+  .tw-chero__card:hover .tw-chero__fan-card--3 {
+    transform: translate(10rem, 1.6rem) rotate(12deg) scale(0.88);
+  }
+
+  @media screen and (max-width: 989px) {
+    .tw-chero__card {
+      grid-template-columns: 1fr;
+      padding: 2.6rem 2rem;
+      gap: 2.2rem;
+      border-radius: 1.6rem;
+    }
+
+    .tw-chero__visual {
+      height: 19rem;
+    }
+
+    .tw-chero__fan-card {
+      width: 13rem;
+      height: 13rem;
+    }
+
+    .tw-chero__fan-card--1 {
+      transform: translate(-6.5rem, 1.2rem) rotate(-10deg) scale(0.85);
+    }
+
+    .tw-chero__fan-card--3 {
+      transform: translate(6.5rem, 1.4rem) rotate(10deg) scale(0.85);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Creative Collection Hero",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Creative Collection Hero"
+    }
+  ]
+}
+{% endschema %}

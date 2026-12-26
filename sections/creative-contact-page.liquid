@@ -1,0 +1,417 @@
+<section class="tw-contact" id="tw-contact-{{ section.id }}">
+  <div class="page-width">
+    <!-- Creative Dark Hero Banner -->
+    <div class="tw-contact__hero">
+      <svg class="tw-contact__rings" viewBox="0 0 420 420" aria-hidden="true">
+        <circle cx="210" cy="210" r="196" fill="none" stroke="rgba(212,169,98,0.18)" stroke-width="1"/>
+        <circle cx="210" cy="210" r="150" fill="none" stroke="rgba(212,169,98,0.12)" stroke-width="1"/>
+        <circle cx="210" cy="210" r="105" fill="none" stroke="rgba(212,169,98,0.1)" stroke-width="1"/>
+      </svg>
+
+      <div class="tw-contact__hero-copy">
+        <span class="tw-contact__eyebrow">
+          <span class="tw-contact__dot" aria-hidden="true"></span>
+          {{ section.settings.eyebrow | escape }}
+        </span>
+        <h1 class="tw-contact__title">{{ section.settings.heading | escape }}</h1>
+        <p class="tw-contact__sub">{{ section.settings.subheading | escape }}</p>
+      </div>
+    </div>
+
+    <!-- Split Info Cards + Contact Form -->
+    <div class="tw-contact__grid">
+      <div class="tw-contact__info">
+        <div class="tw-contact__info-card">
+          <span class="tw-contact__icon" aria-hidden="true">&#9993;</span>
+          <div>
+            <strong>Email Support</strong>
+            <a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>
+            <span>Typically replies within 24 hours</span>
+          </div>
+        </div>
+
+        <div class="tw-contact__info-card">
+          <span class="tw-contact__icon" aria-hidden="true">&#9200;</span>
+          <div>
+            <strong>Support Hours</strong>
+            <p>{{ section.settings.hours | escape }}</p>
+            <span>Monday to Friday (IST)</span>
+          </div>
+        </div>
+
+        <div class="tw-contact__info-card">
+          <span class="tw-contact__icon" aria-hidden="true">&#10003;</span>
+          <div>
+            <strong>Order &amp; Replacement Help</strong>
+            <p>7-day damage replacement &amp; live tracking</p>
+            <span>Free pan-India delivery &amp; COD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tw-contact__form-card">
+        <h2 class="tw-contact__form-title">Send us a message</h2>
+        <p class="tw-contact__form-sub">Have a question about a watch, order, or bulk enquiry? Drop us a note below.</p>
+
+        {%- form 'contact', id: 'TwContactForm', class: 'tw-contact__form' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="tw-contact__notice tw-contact__notice--success">
+              &#10003; Thank you! Your message has been sent. Our team will reach out shortly.
+            </div>
+          {%- elsif form.errors -%}
+            <div class="tw-contact__notice tw-contact__notice--error">
+              Please check the required fields and try again.
+            </div>
+          {%- endif -%}
+
+          <div class="tw-contact__row">
+            <div class="tw-contact__field">
+              <label for="TwName">Your Name</label>
+              <input id="TwName" type="text" name="contact[name]" placeholder="e.g. Rahul Sharma" required>
+            </div>
+            <div class="tw-contact__field">
+              <label for="TwEmail">Email Address</label>
+              <input id="TwEmail" type="email" name="contact[email]" placeholder="you@example.com" required>
+            </div>
+          </div>
+
+          <div class="tw-contact__field">
+            <label for="TwPhone">Phone / WhatsApp Number (Optional)</label>
+            <input id="TwPhone" type="tel" name="contact[phone]" placeholder="+91 98765 43210">
+          </div>
+
+          <div class="tw-contact__field">
+            <label for="TwBody">Message</label>
+            <textarea id="TwBody" name="contact[body]" rows="5" placeholder="Tell us how we can help..." required></textarea>
+          </div>
+
+          <button type="submit" class="tw-contact__submit">
+            <span>Send Message</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tw-contact {
+    padding: 1.8rem 0 5rem;
+  }
+
+  .tw-contact__hero {
+    position: relative;
+    padding: 4.2rem 4rem;
+    border-radius: 2.2rem;
+    overflow: hidden;
+    margin-bottom: 3rem;
+    background:
+      radial-gradient(circle at 85% 40%, rgba(16, 80, 99, 0.7) 0%, rgba(16, 80, 99, 0.2) 40%, transparent 68%),
+      radial-gradient(circle at 12% 15%, rgba(212, 169, 98, 0.16) 0%, transparent 45%),
+      linear-gradient(135deg, #121518 0%, #0b0d0e 100%);
+    border: 1px solid rgba(212, 169, 98, 0.24);
+    box-shadow: 0 18px 42px rgba(15, 20, 23, 0.16);
+    text-align: left;
+  }
+
+  .tw-contact__rings {
+    position: absolute;
+    right: -6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38rem;
+    height: 38rem;
+    pointer-events: none;
+  }
+
+  .tw-contact__hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 58rem;
+  }
+
+  .tw-contact__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #f5d89e;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .tw-contact__dot {
+    display: block !important;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #d4a962;
+  }
+
+  .tw-contact__title {
+    margin: 0 0 1rem;
+    font-size: clamp(2.8rem, 3.8vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+  }
+
+  .tw-contact__sub {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: rgba(246, 242, 234, 0.75);
+  }
+
+  /* Grid */
+  .tw-contact__grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.35fr);
+    gap: 2.8rem;
+    align-items: start;
+  }
+
+  .tw-contact__info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .tw-contact__info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.4rem;
+    padding: 2rem;
+    background: #ffffff;
+    border: 1px solid rgba(16, 80, 99, 0.12);
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 16px rgba(27, 34, 42, 0.045);
+    text-align: left;
+  }
+
+  .tw-contact__icon {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 1rem;
+    background: #105063;
+    color: #f5d89e;
+    font-size: 1.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .tw-contact__info-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .tw-contact__info-card strong {
+    font-size: 1.48rem;
+    font-weight: 700;
+    color: #1b222a;
+  }
+
+  .tw-contact__info-card a {
+    font-size: 1.38rem;
+    font-weight: 600;
+    color: #105063;
+    text-decoration: none;
+  }
+
+  .tw-contact__info-card p {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: #2e2a39;
+  }
+
+  .tw-contact__info-card span {
+    font-size: 1.15rem;
+    color: #7c756c;
+  }
+
+  /* Form Card */
+  .tw-contact__form-card {
+    padding: 3rem;
+    background: #ffffff;
+    border: 1px solid rgba(16, 80, 99, 0.12);
+    border-radius: 1.8rem;
+    box-shadow: 0 8px 26px rgba(27, 34, 42, 0.055);
+    text-align: left;
+  }
+
+  .tw-contact__form-title {
+    margin: 0 0 0.5rem;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1b222a;
+  }
+
+  .tw-contact__form-sub {
+    margin: 0 0 2.2rem;
+    font-size: 1.38rem;
+    color: #6b655c;
+  }
+
+  .tw-contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .tw-contact__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+
+  .tw-contact__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .tw-contact__field label {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2e2a39;
+  }
+
+  .tw-contact__field input,
+  .tw-contact__field textarea {
+    width: 100%;
+    padding: 1.15rem 1.4rem;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(16, 80, 99, 0.2);
+    background: #faf7f1;
+    font-size: 1.38rem;
+    color: #1b222a;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .tw-contact__field input:focus,
+  .tw-contact__field textarea:focus {
+    border-color: #105063;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(16, 80, 99, 0.12);
+  }
+
+  .tw-contact__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    align-self: flex-start;
+    min-height: 4.8rem;
+    padding: 0 2.8rem;
+    border-radius: 999px;
+    border: 0;
+    background: linear-gradient(135deg, #105063 0%, #0d687d 100%);
+    color: #ffffff;
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(16, 80, 99, 0.24);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .tw-contact__submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(16, 80, 99, 0.32);
+  }
+
+  .tw-contact__notice {
+    padding: 1.2rem 1.6rem;
+    border-radius: 0.9rem;
+    font-size: 1.32rem;
+    font-weight: 600;
+  }
+
+  .tw-contact__notice--success {
+    background: rgba(22, 160, 133, 0.12);
+    color: #0e6f5c;
+    border: 1px solid rgba(22, 160, 133, 0.3);
+  }
+
+  .tw-contact__notice--error {
+    background: rgba(192, 57, 43, 0.1);
+    color: #9e2b20;
+    border: 1px solid rgba(192, 57, 43, 0.25);
+  }
+
+  @media screen and (max-width: 899px) {
+    .tw-contact__hero {
+      padding: 3rem 2rem;
+      border-radius: 1.6rem;
+    }
+
+    .tw-contact__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .tw-contact__form-card {
+      padding: 2rem 1.6rem;
+    }
+
+    .tw-contact__row {
+      grid-template-columns: 1fr;
+    }
+
+    .tw-contact__submit {
+      width: 100%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Creative Contact Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "CONCIERGE & SUPPORT"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We're here for every tick."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Questions about sizing, delivery, cash on delivery, or returns? Our Time Ware team replies quickly and honestly."
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Support email",
+      "default": "Timeware.official@gmail.com"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Support hours",
+      "default": "10:00 AM – 5:00 PM"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Creative Contact Page"
+    }
+  ]
+}
+{% endschema %}

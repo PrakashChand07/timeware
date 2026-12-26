@@ -138,8 +138,8 @@
         "image_width_mobile": 86,
         "image_height_mobile": 86,
         "border_radius": 100,
-        "padding_top": 39,
-        "padding_bottom": 2,
+        "padding_top": 20,
+        "padding_bottom": 8,
         "font_title": "poppins_n7",
         "title_size": 1.5,
         "title_size_mobile": 1.8
@@ -164,8 +164,8 @@
         "stat3_label": "DELIVERY",
         "scroll_speed": 34,
         "wall_height": 640,
-        "padding_top": 44,
-        "padding_bottom": 44
+        "padding_top": 24,
+        "padding_bottom": 24
       }
     },
     "featured-collection": {
@@ -193,8 +193,8 @@
         "quick_add": "standard",
         "columns_mobile": "2",
         "swipe_on_mobile": false,
-        "padding_top": 20,
-        "padding_bottom": 24
+        "padding_top": 16,
+        "padding_bottom": 20
       }
     },
     "watch_clock_dial": {
@@ -207,8 +207,8 @@
         "collection": "all",
         "index_eyebrow": "THE INDEX",
         "auto_interval": "5",
-        "padding_top": 60,
-        "padding_bottom": 60
+        "padding_top": 40,
+        "padding_bottom": 40
       }
     },
     "rich_text_3NxQaL": {
@@ -231,8 +231,8 @@
         "content_alignment": "center",
         "color_scheme": "",
         "full_width": true,
-        "padding_top": 12,
-        "padding_bottom": 12
+        "padding_top": 8,
+        "padding_bottom": 8
       }
     },
     "marquee_UBmj7g": {
@@ -327,8 +327,8 @@
         "image_zoom": "none",
         "hide_variants": true,
         "enable_video_looping": false,
-        "padding_top": 20,
-        "padding_bottom": 24
+        "padding_top": 16,
+        "padding_bottom": 20
       }
     },
     "1727847171f216f1d0": {
@@ -350,8 +350,8 @@
         "cta_link": "shopify://collections/popular-collection",
         "autoplay": true,
         "autoplay_speed": 5,
-        "padding_top": 48,
-        "padding_bottom": 48
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "featured_collection_jA7Kmr": {
@@ -378,8 +378,8 @@
         "quick_add": "standard",
         "columns_mobile": "2",
         "swipe_on_mobile": false,
-        "padding_top": 20,
-        "padding_bottom": 24
+        "padding_top": 16,
+        "padding_bottom": 20
       }
     },
     "rich_text_JEkJpc": {
@@ -401,8 +401,8 @@
         "content_alignment": "center",
         "color_scheme": "",
         "full_width": true,
-        "padding_top": 12,
-        "padding_bottom": 12
+        "padding_top": 8,
+        "padding_bottom": 8
       }
     },
     "marquee_mcFXei": {
@@ -492,8 +492,8 @@
         "image_zoom": "none",
         "hide_variants": true,
         "enable_video_looping": false,
-        "padding_top": 20,
-        "padding_bottom": 24
+        "padding_top": 16,
+        "padding_bottom": 20
       }
     },
     "rich_text_ercPKf": {
@@ -516,8 +516,8 @@
         "content_alignment": "center",
         "color_scheme": "",
         "full_width": true,
-        "padding_top": 12,
-        "padding_bottom": 12
+        "padding_top": 8,
+        "padding_bottom": 8
       }
     },
     "video_slider_7FgiTK": {
@@ -631,8 +631,8 @@
         "heading": "Why our Customers Love us",
         "rating_score": "4.9",
         "review_count_label": "Based on 150+ Google Reviews",
-        "padding_top": 52,
-        "padding_bottom": 52
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     },
     "buyers_guide_faq": {
@@ -695,8 +695,8 @@
         "description": "Time Ware is an online watch store for men featuring steel sports watches, chronographs, automatics, skeleton dials and digital watches — every piece hand quality-checked before shipping.",
         "cta_label": "Shop all watches",
         "cta_link": "shopify://collections/all",
-        "padding_top": 56,
-        "padding_bottom": 64
+        "padding_top": 28,
+        "padding_bottom": 36
       }
     },
     "trust_badges_rbdPBQ": {

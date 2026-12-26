@@ -1,81 +1,105 @@
 <style>
   .section-{{ section.id }}.custom-marquee {
+    position: relative;
     display: flex;
     align-items: center;
-    height: {{section.settings.marquee_height}}px;
-    width: 100vw;
+    height: {{ section.settings.marquee_height | default: 36 }}px;
+    min-height: 34px;
+    width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
-    background:{{section.settings.colorBackground}}; 
-    color:{{section.settings.colorText}}; 
+    overflow: hidden;
+    background: linear-gradient(90deg, #0a2d38 0%, {{ section.settings.colorBackground | default: '#105063' }} 50%, #0a2d38 100%);
+    color: {{ section.settings.colorText | default: '#faf7f1' }};
+    border-bottom: 1px solid rgba(212, 169, 98, 0.32);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 1.2%, #000 98.8%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 1.2%, #000 98.8%, transparent 100%);
   }
+
   .section-{{ section.id }}.custom-marquee a {
-    color:{{section.settings.colorText}}; 
+    color: inherit;
     text-decoration: none;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
   }
+
   .section-{{ section.id }}.custom-marquee .track {
     display: flex;
     align-items: center;
     white-space: nowrap;
     will-change: transform;
-    animation: marquee 12s linear infinite;
+    animation: tw-marquee-scroll 52s linear infinite;
   }
+
+  .section-{{ section.id }}.custom-marquee:hover .track {
+    animation-play-state: paused;
+  }
+
+  .section-{{ section.id }}.custom-marquee .marquee-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
   .section-{{ section.id }}.custom-marquee .content {
-    margin-left: 40px;
-    font-size: {{section.settings.font_size}}px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2.2rem;
+    padding-right: 2.2rem;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
   }
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
+
+  .section-{{ section.id }}.custom-marquee .marquee-sep {
+    color: #d4a962;
+    font-size: 9px;
+    line-height: 1;
+    opacity: 0.9;
+  }
+
+  @keyframes tw-marquee-scroll {
+    0% {
+      transform: translate3d(0, 0, 0);
     }
-    to {
-      transform: translateX(-20%);
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .section-{{ section.id }}.custom-marquee .track {
+      animation: none;
     }
   }
 </style>
-  <div class="section-{{ section.id }} custom-marquee " role="region" {{ block.shopify_attributes }}>
-      {%- if section.settings.link != blank -%}
-        <a href="{{ section.settings.link }}" class="">
-      {%- endif -%}
-          <div class="track ">
+
+<div class="section-{{ section.id }} custom-marquee" role="region" aria-label="Store announcements">
+  {%- if section.settings.link != blank -%}
+    <a href="{{ section.settings.link }}">
+  {%- endif -%}
+    <div class="track">
+      {%- for pass in (1..2) -%}
+        <div class="marquee-group"{% if pass == 2 %} aria-hidden="true"{% endif %}>
+          {%- for rep in (1..4) -%}
             {%- for block in section.blocks -%}
-            <span class="content marquee-text">{{ block.settings.new_text | escape }}</span>
+              <span class="content marquee-text">
+                <span>{{ block.settings.new_text | escape }}</span>
+                <span class="marquee-sep" aria-hidden="true">&#10022;</span>
+              </span>
             {%- endfor -%}
-            {%- for block in section.blocks -%}
-              <span class="content marquee-text">{{ block.settings.new_text | escape }}</span>
-            {%- endfor -%}
-            {%- for block in section.blocks -%}
-              <span class="content marquee-text">{{ block.settings.new_text | escape }}</span>
-            {%- endfor -%}
-            {%- for block in section.blocks -%}
-              <span class="content marquee-text">{{ block.settings.new_text | escape }}</span>
-            {%- endfor -%}
-            {%- for block in section.blocks -%}
-              <span class="content marquee-text">{{ block.settings.new_text | escape }}</span>
-            {%- endfor -%}
-            {%- for block in section.blocks -%}
-              <span class="content marquee-text">{{ block.settings.new_text | escape }}</span>
-            {%- endfor -%}
-            {%- for block in section.blocks -%}
-              <span class="content marquee-text">{{ block.settings.new_text | escape }}</span>
-            {%- endfor -%}
-            {%- for block in section.blocks -%}
-              <span class="content marquee-text">{{ block.settings.new_text | escape }}</span>
-            {%- endfor -%}
-            {%- for block in section.blocks -%}
-              <span class="content marquee-text">{{ block.settings.new_text | escape }}</span>
-            {%- endfor -%}
-            {%- for block in section.blocks -%}
-              <span class="content marquee-text">{{ block.settings.new_text | escape }}</span>
-            {%- endfor -%}
-            {%- if section.settings.link != blank -%}
-              {% render 'icon-arrow' %}
-            {%- endif -%}
-          </div>
-          {%- if section.settings.link != blank -%}
-        </a>
-    {%- endif -%}
-  </div>
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- if section.settings.link != blank -%}
+    </a>
+  {%- endif -%}
+</div>
+
 {% schema %}
 {
   "name": "Marquee Text",
@@ -84,13 +108,13 @@
       "type": "color",
       "id": "colorBackground",
       "label": "Background color",
-      "default": "#000"
+      "default": "#105063"
     },
     {
       "type": "color",
       "id": "colorText",
       "label": "Text color",
-      "default": "#fff"
+      "default": "#faf7f1"
     },
     {
       "type": "url",
@@ -100,32 +124,32 @@
     {
       "type": "range",
       "id": "marquee_height",
-      "min": 24,
-      "max": 200,
+      "min": 28,
+      "max": 80,
       "step": 2,
-      "default": 46,
+      "default": 36,
       "label": "Marquee height"
     },
     {
       "type": "range",
       "id": "font_size",
       "min": 8,
-      "max": 100,
-      "step": 2,
-      "default": 24,
+      "max": 24,
+      "step": 1,
+      "default": 12,
       "label": "Font size"
     }
   ],
-    "blocks": [
+  "blocks": [
     {
       "type": "text",
       "name": "Text",
       "limit": 20,
       "settings": [
-         {
+        {
           "type": "text",
           "id": "new_text",
-          "default": "Welcome to store",
+          "default": "Free Delivery Across India",
           "label": "Text"
         }
       ]
@@ -135,15 +159,9 @@
     {
       "name": "Marquee",
       "blocks": [
-        {
-          "type": "text"
-        },
-        {
-          "type": "text"
-        },
-        {
-          "type": "text"
-        }
+        { "type": "text" },
+        { "type": "text" },
+        { "type": "text" }
       ]
     }
   ]
