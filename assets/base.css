@@ -3616,16 +3616,159 @@ details-disclosure > details {
 
 
  .product-savings-amount {
-                              background: #FFC5C4;
-                              color: black;
-                              display: inline-block;
-                              padding: 5px 10px;
-                              border-radius: 40px;
-                              margin-top: 0;
-                              margin-bottom: 0;
-                              font-size: 12px;
-                              font-weight: bold;
-                                                              }
+  background: #105063;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  border-radius: 0.5rem;
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Featured Product Section — Theme Color Combination
+   (Cream BG + Crisp White Card + Deep Teal #105063 + Charcoal #1b222a)
+   ========================================================================== */
+
+.featured-product .product__media-wrapper .product__media {
+  background: #ffffff;
+  border: 1px solid rgba(16, 80, 99, 0.14);
+  border-radius: 1.2rem;
+  box-shadow: 0 8px 26px rgba(27, 34, 42, 0.06);
+  overflow: hidden;
+}
+
+.featured-product .product__title h2,
+.featured-product .product__title .h1,
+.featured-product .product__title .h2 {
+  color: #1b222a;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* Flip selling price first (teal bold), MRP second (strikethrough muted) */
+.featured-product .price--on-sale .price__sale {
+  display: inline-flex !important;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.featured-product .price--on-sale .price-item--sale,
+.featured-product .price__regular .price-item--regular {
+  color: #105063;
+  font-weight: 700;
+  margin: 0 !important;
+}
+
+.featured-product .price--on-sale .price-item--regular {
+  color: #6e747a;
+  font-weight: 400;
+  font-size: 1.45rem;
+  text-decoration: line-through;
+  margin: 0 !important;
+}
+
+.featured-product .price.price--show-badge {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Variant Pills */
+.featured-product .product-form__input--pill input[type='radio'] + label {
+  background: #ffffff;
+  color: #1b222a;
+  border: 1px solid rgba(16, 80, 99, 0.28);
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.featured-product .product-form__input--pill input[type='radio'] + label:hover {
+  border-color: #105063;
+  color: #105063;
+}
+
+.featured-product .product-form__input--pill input[type='radio']:checked + label {
+  background: #105063;
+  border-color: #105063;
+  color: #ffffff;
+}
+
+/* Quantity selector */
+.featured-product .quantity {
+  background: #ffffff;
+  color: #1b222a;
+  border-radius: 0.6rem;
+}
+
+.featured-product .quantity:after {
+  box-shadow: 0 0 0 1px rgba(16, 80, 99, 0.28);
+  border-radius: 0.6rem;
+}
+
+/* Buttons: Outlined Teal Add to Cart + Solid Deep Teal Buy it Now */
+.featured-product .product-form__submit {
+  background: #ffffff !important;
+  color: #105063 !important;
+  border: 1.5px solid #105063 !important;
+  border-radius: 0.6rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.featured-product .product-form__submit:after,
+.featured-product .product-form__submit:before {
+  display: none;
+}
+
+.featured-product .product-form__submit:hover:not([disabled]) {
+  background: rgba(16, 80, 99, 0.08) !important;
+  color: #0b3b4a !important;
+}
+
+.featured-product .shopify-payment-button__button--unbranded {
+  background: #105063 !important;
+  color: #ffffff !important;
+  border: 1.5px solid #105063 !important;
+  border-radius: 0.6rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.featured-product .shopify-payment-button__button--unbranded:after,
+.featured-product .shopify-payment-button__button--unbranded:before {
+  display: none;
+}
+
+.featured-product .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  background: #0b3b4a !important;
+  border-color: #0b3b4a !important;
+  box-shadow: 0 8px 18px rgba(16, 80, 99, 0.22);
+}
+
+.featured-product .product__view-details {
+  color: #1b222a;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.featured-product .product__view-details:hover {
+  color: #105063;
+}
 
 /* ==========================================================================
    Warm Cream Textured Site Background
@@ -3633,12 +3776,12 @@ details-disclosure > details {
 
 body.gradient,
 .color-scheme-1.gradient {
-  background-color: #f6f1e7;
+  background-color: #faf7f1;
   background-image:
-    radial-gradient(at 15% 15%, rgba(255, 250, 240, 0.85) 0%, transparent 55%),
-    radial-gradient(at 85% 20%, rgba(239, 229, 210, 0.55) 0%, transparent 50%),
-    radial-gradient(at 50% 90%, rgba(242, 232, 214, 0.5) 0%, transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    radial-gradient(at 15% 15%, rgba(255, 253, 248, 0.9) 0%, transparent 55%),
+    radial-gradient(at 85% 20%, rgba(245, 239, 227, 0.42) 0%, transparent 50%),
+    radial-gradient(at 50% 90%, rgba(246, 240, 228, 0.35) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
   background-size: 100% 100%, 100% 100%, 100% 100%, 180px 180px;
   background-attachment: fixed;
