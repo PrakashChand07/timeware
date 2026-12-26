@@ -1,311 +1,352 @@
-{% comment %} 	
-    Collection Slider 
-    © 2024 Genius Maker
-{% endcomment %}
+{%- assign brand_count = section.blocks.size -%}
 
+<section
+  id="tw-cats-{{ section.id }}"
+  class="tw-cats"
+  style="
+    --twc-pt: {{ section.settings.padding_top | default: 28 }}px;
+    --twc-pb: {{ section.settings.padding_bottom | default: 28 }}px;
+    --twc-cols: {% if brand_count > 0 and brand_count <= 6 %}{{ brand_count }}{% else %}5{% endif %};
+  "
+>
+  <div class="page-width">
+    <div class="tw-cats__head">
+      <div>
+        <span class="tw-cats__eyebrow">SHOP BY BRAND</span>
+        <h2 class="tw-cats__heading">Explore watch houses</h2>
+      </div>
+      <a href="/collections/all" class="tw-cats__all">View all watches &rarr;</a>
+    </div>
 
-{%- liquid 
-
-assign section_width = section.settings.section_width
-assign section_width_mobile = section.settings.section_width_mobile
-assign image_width_desktop = section.settings.image_width_desktop
-assign image_width_mobile = section.settings.image_width_mobile
-assign image_height_desktop = section.settings.image_height_desktop
-assign image_height_mobile = section.settings.image_height_mobile
-assign border_radius = section.settings.border_radius
-assign padding_top = section.settings.padding_top
-assign padding_bottom = section.settings.padding_bottom
-assign title_size = section.settings.title_size
-assign title_size_mobile = section.settings.title_size_mobile
-assign font_title = section.settings.font_title
-
--%}
-
-
-
+    <div class="tw-cats__grid">
+      {% for block in section.blocks %}
+        <a
+          href="{{ block.settings.cat_link | default: '/collections/all' }}"
+          class="tw-cats__card"
+          {{ block.shopify_attributes }}
+        >
+          <div class="tw-cats__media">
+            {%- if block.settings.cat_img != blank -%}
+              <img
+                src="{{ block.settings.cat_img | image_url: width: 420 }}"
+                alt="{{ block.settings.cat_title | escape }}"
+                loading="lazy"
+                width="320"
+                height="320"
+              >
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <div class="tw-cats__caption">
+            <span class="tw-cats__name">{{ block.settings.cat_title | escape }}</span>
+            <span class="tw-cats__arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
 <style>
+  .tw-cats {
+    padding-top: var(--twc-pt, 28px);
+    padding-bottom: var(--twc-pb, 28px);
+    border-bottom: 1px solid rgba(23, 26, 29, 0.08);
+  }
 
-{{ font_title | font_face: font_display: 'swap' }}
-  
-   .{{ section.id }} {
-    width: {{ section_width }}%;
-    margin: 0 auto;
-    }
+  .tw-cats__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    margin-bottom: 2.2rem;
+  }
 
-     .{{ section.id }} .content-area{
-     text-align: center;
-     padding: auto 0px;
-     padding-top: {{ padding_top }}px !important;
-     padding-bottom: {{ padding_bottom }}px !important;
-   }
-    .{{ section.id }} .content-area img {
-    height: {{ image_height_desktop }}px;
-    width: {{ image_width_desktop }}px;
-    object-fit: cover;
-    border-radius: {{ border_radius }}px;
-    box-shadow: 0px 0px 7px 1px #000000d4;
-    border: solid 4px #fff;
-    margin: 0 auto;
-    transition: all 0.2s ease-in-out;
-    
- }
+  .tw-cats__eyebrow {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #105063;
+    margin-bottom: 0.5rem;
+  }
 
-   .{{ section.id }} .content-area:hover img {
-     transform: scale(1.1);
-   }
+  .tw-cats__heading {
+    margin: 0;
+    font-size: clamp(2.2rem, 2.6vw, 2.9rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #171a1d;
+    line-height: 1.15;
+  }
 
-.{{ section.id }} .content-area a{
+  .tw-cats__all {
+    font-size: 1.32rem;
+    font-weight: 500;
+    color: #171a1d;
     text-decoration: none;
-    
+    border-bottom: 1px solid rgba(23, 26, 29, 0.35);
+    padding-bottom: 0.25rem;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
 
-  .{{ section.id }} h4 {
-    font-size: {{ title_size }}rem;
-    font-family: {{ font_title.family }}, {{ font_title.fallback_families }};
+  .tw-cats__all:hover {
+    color: #105063;
+    border-color: #105063;
   }
-  
-    @media screen and (max-width: 767px) 
- { .{{ section.id }} {
-	  width: {{ section_width_mobile }}%;
+
+  .tw-cats__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--twc-cols, 5), minmax(0, 1fr));
+    gap: 1.6rem;
   }
-    }
- 
-  @media screen and (max-width: 767px) 
- { .{{ section.id }} h4 {
-	 font-size: {{ title_size_mobile }}rem;
+
+  .tw-cats__card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid rgba(23, 26, 29, 0.1);
+    border-radius: 6px;
+    padding: 0.8rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.25s ease, transform 0.25s ease;
   }
+
+  .tw-cats__card:hover {
+    border-color: #105063;
+    transform: translateY(-3px);
+  }
+
+  .tw-cats__media {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f5f1ea;
+    border-radius: 4px;
+    margin-bottom: 0.9rem;
+  }
+
+  .tw-cats__media img,
+  .tw-cats__media .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tw-cats__card:hover .tw-cats__media img {
+    transform: scale(1.05);
+  }
+
+  .tw-cats__caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.2rem 0.3rem 0.1rem;
+  }
+
+  .tw-cats__name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #171a1d;
+    letter-spacing: -0.01em;
+  }
+
+  .tw-cats__arrow {
+    font-size: 1.4rem;
+    color: #105063;
+    transition: transform 0.2s ease;
+  }
+
+  .tw-cats__card:hover .tw-cats__arrow {
+    transform: translateX(4px);
+  }
+
+  @media screen and (max-width: 989px) {
+    .tw-cats__grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1.2rem;
+      padding-bottom: 0.6rem;
+      scrollbar-width: none;
     }
 
- 
- 
- @media screen and (max-width: 767px) 
- { .{{ section.id }} .content-area img {
-	  height: {{ image_height_mobile }}px;
-    width: {{ image_width_mobile }}px;
-  }
+    .tw-cats__grid::-webkit-scrollbar {
+      display: none;
     }
-    
 
-    
-    
+    .tw-cats__card {
+      flex: 0 0 15.5rem;
+      scroll-snap-align: start;
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    .tw-cats__card {
+      flex: 0 0 13.8rem;
+      padding: 0.65rem;
+    }
+
+    .tw-cats__name {
+      font-size: 1.28rem;
+    }
+  }
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css" />
-
-
-
-<div class="collection-slider {{ section.id }}">
-{% for block in section.blocks %}
-  <div class="content-area">
-    <a href="{{ block.settings.cat_link }}">
-    <img src="{{ block.settings.cat_img | img_url:'' }}"/>
-    <h4> {{ block.settings.cat_title }} </h4>
-    </a>
-  </div>
-  {% endfor %}
-  
-</div>
-
-
-<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"></script>
-
-
-<script>
- $('.collection-slider.{{ section.id }}').slick({
-  dots: false,
-   arrows: false,
-  infinite: false,
-  speed: 300,
-  slidesToShow: 8,
-  slidesToScroll: 4,
-  responsive: [
-    {
-      breakpoint: 1024,
-      settings: {
-        slidesToShow: 4,
-        slidesToScroll: 3,
-        infinite: true,
-        dots: false,
-      }
-    },
-    {
-      breakpoint: 600,
-      settings: {
-        slidesToShow: 3,
-        slidesToScroll: 2
-      }
-    },
-    {
-      breakpoint: 480,
-      settings: {
-        slidesToShow:3.5,
-        slidesToScroll: 2
-      }
-    }
-    // You can unslick at a given breakpoint now by adding:
-    // settings: "unslick"
-    // instead of a settings object
-  ]
-});
-				
-
-    
-</script>
-
 
 {% schema %}
-  {
-    "name": "Collection Slider",
-    "settings": [
-         {
-          "type": "range",
-          "id": "section_width",
-          "label": "Section Width",
-          "min": 1,
-          "max": 100,
-          "step": 1,
-          "default": 80,
-           "unit": "%"
-        },
-            {
-          "type": "range",
-          "id": "section_width_mobile",
-          "label": "Section Width Mobile",
-          "min": 1,
-          "max": 100,
-          "step": 1,
-          "default": 100,
-           "unit": "%"
-        },
-        {
-          "type": "range",
-          "id": "image_width_desktop",
-          "label": "Image Width Desktop",
-          "min": 2,
-          "max": 200,
-          "step": 2,
-          "default": 100,
-        "unit": "px"
-        },
-        {
-          "type": "range",
-          "id": "image_height_desktop",
-          "label": "Image Height Desktop",
-          "min": 2,
-          "max": 200,
-          "step": 2,
-          "default": 100,
-        "unit": "px"
-        },
-          {
-          "type": "range",
-          "id": "image_width_mobile",
-          "label": "Image Width Mobile",
-          "min": 2,
-          "max": 200,
-          "step": 2,
-          "default": 72,
-           "unit": "px"
-        },
-          {
-          "type": "range",
-          "id": "image_height_mobile",
-          "label": "Image Height Mobile",
-          "min": 10,
-          "max": 200,
-          "step": 2,
-          "default": 72,
-           "unit": "px"
-        },
-           {
-          "type": "range",
-          "id": "border_radius",
-          "label": "Image Roundness",
-          "min": 1,
-          "max": 100,
-          "step": 1,
-          "default": 100,
-         "unit": "px"
-        },
-         {
-          "type": "range",
-          "id": "padding_top",
-          "label": "Padding Top",
-          "min": 1,
-          "max": 100,
-          "step": 1,
-          "default": 15,
-         "unit": "px"
-        },
-       {
-          "type": "range",
-          "id": "padding_bottom",
-          "label": "Padding Bottom",
-          "min": 1,
-          "max": 100,
-          "step": 1,
-          "default": 15,
-         "unit": "px"
-        },
-      {
-        "type": "font_picker",
-        "id": "font_title",
-        "label": "Choose Font",
-        "default": "serif"
-      },
-        {
-          "type": "range",
-          "id": "title_size",
-          "label": "Title Font Size",
-          "min": 1,
-          "max": 10,
-          "step": 0.1,
-          "default": 1.5,
-          "unit": "rem"
-        },
-          {
-          "type": "range",
-          "id": "title_size_mobile",
-          "label": "Title Font Size Mobile",
-          "min": 0.1,
-          "max": 5,
-          "step": 0.1,
-          "default": 1,
-          "unit": "rem"
-        }
-    ],
-
-    "blocks":[{
+{
+  "name": "Collection Slider",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_width",
+      "label": "Section Width",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "section_width_mobile",
+      "label": "Section Width Mobile",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "image_width_desktop",
+      "label": "Image Width Desktop",
+      "min": 2,
+      "max": 200,
+      "step": 2,
+      "default": 150,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "image_height_desktop",
+      "label": "Image Height Desktop",
+      "min": 2,
+      "max": 200,
+      "step": 2,
+      "default": 150,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "image_width_mobile",
+      "label": "Image Width Mobile",
+      "min": 2,
+      "max": 200,
+      "step": 2,
+      "default": 86,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "image_height_mobile",
+      "label": "Image Height Mobile",
+      "min": 10,
+      "max": 200,
+      "step": 2,
+      "default": 86,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Image Roundness",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "font_picker",
+      "id": "font_title",
+      "label": "Choose Font",
+      "default": "serif"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title Font Size",
+      "min": 1,
+      "max": 10,
+      "step": 0.1,
+      "default": 1.5,
+      "unit": "rem"
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "label": "Title Font Size Mobile",
+      "min": 0.1,
+      "max": 5,
+      "step": 0.1,
+      "default": 1,
+      "unit": "rem"
+    }
+  ],
+  "blocks": [
+    {
       "name": "Collection Slider",
       "type": "collection-slider",
-      "settings":[
+      "settings": [
         {
           "type": "image_picker",
           "id": "cat_img",
           "label": "Collection Image"
         },
-
-         {
+        {
           "type": "text",
           "id": "cat_title",
           "label": "Collection Name"
         },
-
-         {
+        {
           "type": "url",
           "id": "cat_link",
           "label": "Choose Collection"
-        },
-      
-        
+        }
       ]
-    }],
-    
-    "presets": [{
+    }
+  ],
+  "presets": [
+    {
       "name": "Collection Slider Section"
-    }]
-  }
+    }
+  ]
+}
 {% endschema %}
-
