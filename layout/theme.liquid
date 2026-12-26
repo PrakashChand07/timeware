@@ -298,19 +298,6 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
-  <!-- Show Quantity Selector and Add to Cart on Same Row (Product Page Only) -->
-
-     {% if template == 'product' %}
-    <style>
-        /* Show Quantity Selector and Add to Cart on Same Row (Product Page Only) */
-        .button--full-width {
-            width: calc(100% - 150px) !important;
-            margin-top: -72px;
-            margin-left: 150px;
-        }
-    </style>
-{% endif %}
-    <!-- Show Quantity Selector and Add to Cart on Same Row (Product Page Only) -->  
   </head>
      
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">

@@ -1,1 +1,245 @@
-{"sections":{"main":{"type":"main-product","blocks":{"title":{"type":"title","settings":{}},"price":{"type":"price","settings":{}},"variant_picker":{"type":"variant_picker","settings":{"picker_type":"button","swatch_shape":"circle"}},"custom_liquid_A33CNp":{"type":"custom_liquid","settings":{"custom_liquid":"<div class=\"viewer-count\">\n  👁️<span id=\"viewerNumber\">  <\/span> people watching this product now!\n<\/div>\n\n<style>\n  @keyframes changeViewerNumber {\n    0% {\n      content: \"95\";\n    }\n  10% {\n      content: \"85\";\n    }\n 20% {\n      content: \"90\";\n    }\n    25% {\n      content: \"92\";\n    }\n  35% {\n      content: \"102\";\n    }\n    50% {\n      content: \"109\";\n    }\n  60% {\n      content: \"81\";\n    }\n    75% {\n      content: \"89\";\n    }\n 75% {\n      content: \"97\";\n    }\n    100% {\n      content: \"110\";\n    }\n  }\n\n  .viewer-count span#viewerNumber::after {\n    content: \"X\";\n    animation: changeViewerNumber 10s infinite;\n  }\n<\/style>"}},"inventory_wqyLey":{"type":"inventory","settings":{"text_style":"body","inventory_threshold":10,"show_inventory_quantity":true}},"quantity_selector":{"type":"quantity_selector","settings":{}},"buy_buttons":{"type":"buy_buttons","settings":{"show_dynamic_checkout":true,"show_gift_card_recipient":true}},"custom_liquid_YcfHgh":{"type":"custom_liquid","settings":{"custom_liquid":"<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document<\/title>\n\n    <link rel=\"stylesheet\" href=\"https:\/\/maxcdn.bootstrapcdn.com\/font-awesome\/4.5.0\/css\/font-awesome.min.css\">\n    <link rel=\"stylesheet\" href=\"https:\/\/use.fontawesome.com\/releases\/v5.14.0\/css\/all.css\">\n    <link href=\"https:\/\/cdn.jsdelivr.net\/npm\/remixicon@3.5.0\/fonts\/remixicon.css\" rel=\"stylesheet\">\n    <script src=\"https:\/\/code.jquery.com\/jquery-3.6.0.min.js\"><\/script><link rel=\"preconnect\" href=\"https:\/\/fonts.shopifycdn.com\" crossorigin>\n<\/head>\n\n<body>\n\n     <style>\n        .delivery-status-widget {\n            display: flex;\n            flex-direction: row;\n            justify-content: space-around;\n            align-items: center;\n            font-size: 13px;\n            margin-bottom: 10px;\n            line-height: 15px;\n            color: #000000;\n            border: 1px solid #dfdfdf;\n            border-radius: 6px;\n            padding: 15px 0px;\n        }\n\n        .delivery-status-widget .status {\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            margin: 0 15px;\n        }\n\n        .delivery-status-widget .status-icon {\n            font-size: 24px;\n            margin-bottom: 5px;\n            color: #121212 !important;\n        }\n\n        .delivery-status-widget .status-text {\n            font-weight: bold;\n            margin-bottom: 5px;\n        }\n\n        .delivery-status-widget .status-date {\n            font-size: 12px;\n            color: gray;\n        }\n\n        @media (max-width: 768px) {\n            .delivery-status-widget {\n                font-size: 11px;\n                line-height: 14px;\n                border: 1px solid #dfdfdf;\n                padding: 7px;\n            }\n\n            .delivery-status-widget .status-date {\n                font-size: 12px;\n                color: gray;\n            }\n\n            .delivery-status-widget .status-icon {\n                font-size: 20px;\n            }\n\n\n        @media (max-width: 300px) {\n            .delivery-status-widget {\n                font-size: 8px;\n                line-height: 8px;\n                border: 1px solid #dfdfdf;\n                padding-right: 50px;\n                padding-left: 50px;\n            }\n\n            .delivery-status-widget .status-date {\n                font-size: 8px;\n                color: gray;\n            }\n\n            .delivery-status-widget .status-icon {\n                font-size: 12px;\n            }\n        }\n    <\/style>\n    <div class=\"delivery-status-widget\">\n        <div class=\"status\">\n            <i class=\"fas fa-shopping-bag status-icon\" style=\"color: #121212;\"><\/i>\n            <div class=\"status-text\">Ordered<\/div>\n            <div class=\"status-date\" id=\"order-date\"><\/div>\n        <\/div>\n        <div class=\"status\">\n            <i class=\"fas fa-angle-double-right\"><\/i>\n        <\/div>\n        <div class=\"status\">\n            <i class=\"fas fa-solid fa-plane status-icon\" style=\"color: #121212;\"><\/i>\n            <div class=\"status-text\">Shipped<\/div>\n            <div class=\"status-date\" id=\"ship-date\"><\/div>\n        <\/div>\n        <div class=\"status\">\n            <i class=\"fas fa-angle-double-right\"><\/i>\n        <\/div>\n        <div class=\"status\">\n            <i class=\"fas fa-box-open status-icon\" style=\"color: #121212;\"><\/i>\n            <div class=\"status-text\">Delivered<\/div>\n            <div class=\"status-date\" id=\"delivery-date\"><\/div>\n        <\/div>\n    <\/div>\n    <script>\n        window.onload = function () {\n            var today = new Date();\n\n            \/\/ Ordered\n            var orderedDate = today.toLocaleDateString(\"en-US\", { month: 'short', day: 'numeric' });\n            document.getElementById(\"order-date\").innerHTML = orderedDate;\n\n            \/\/ Shipped\n            var shipDate = new Date(today);\n            shipDate.setDate(today.getDate() + 1);\n            shipDate = shipDate.toLocaleDateString(\"en-US\", { month: 'short', day: 'numeric' });\n            document.getElementById(\"ship-date\").innerHTML = shipDate;\n\n            \/\/ Delivered\n            var deliveryDate = new Date(today);\n            deliveryDate.setDate(today.getDate() + 4);\n            deliveryDate = deliveryDate.toLocaleDateString(\"en-US\", { month: 'short', day: 'numeric' });\n            document.getElementById(\"delivery-date\").innerHTML = deliveryDate;\n        }\n    <\/script>\n<\/body>\n\n<\/html>"}},"custom_liquid_46mDJi":{"type":"custom_liquid","settings":{"custom_liquid":"<div style=\"background-color: #e0f7e9; padding: 10px; border-radius: 8px; text-align: center; border: 1px solid #ccc;\">\n    <span style=\"background-color: #ff69b4; color: white; padding: 5px 10px; border-radius: 20px; font-size: 14px;\">\n        Flat ₹100 Off \t     \n    <\/span>\n    <span style=\"font-size: 14px; margin-left: 10px;\">\n        On All Prepaid Orders\n    <\/span>\n    <div style=\"margin-top: 10px;\">\n        <img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0881\/8153\/9105\/files\/upi.jpg?v=1724333431\" alt=\"UPI\" style=\"height: 40px; margin-right: 10px;\">\n        <img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0881\/8153\/9105\/files\/visa.jpg?v=1724333432\" alt=\"VISA\" style=\"height: 40px; margin-right: 10px;\">\n        <img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0881\/8153\/9105\/files\/gpaywebp.webp?v=1724333430\" alt=\"Google Pay\" style=\"height: 40px; margin-right: 10px;\">\n        <img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0881\/8153\/9105\/files\/phone_p.png?v=1724333430\" alt=\"Paytm\" style=\"height: 40px;\">\n    <\/div>\n<\/div>"}},"collapsible_tab_C4cK7c":{"type":"collapsible_tab","settings":{"heading":"Estimated Time for Delivery?","icon":"plane","content":"<p>You can expect your order to reach in <strong>3 to 5 days<\/strong><\/p>","page":""}},"collapsible_tab_Xqhqqp":{"type":"collapsible_tab","settings":{"heading":"Is Online Payement Safe ?","icon":"price_tag","content":"<p>Yes Absoultely ,<strong>online Payemt is totally safe<\/strong> .we are a well stablished Brand. Even you get <strong>big discount on prepaid<\/strong> Payemt.<br\/>Feel free To<strong> Pay Online<\/strong>.If you have any problem regarding any payement issues you can Contact on <strong>whatsapp ,<\/strong>the button is given on the screen.<\/p>","page":""}},"collapsible_tab_ehAc9H":{"type":"collapsible_tab","settings":{"heading":"Returns and Replacement","icon":"return","content":"<p>We offer Replacement on the products and we <strong>replace <\/strong>the old product with a new one if found damaged. You are Required to <strong>make an opening video <\/strong>of the parcel when you receive it.<\/p>","page":""}},"description":{"type":"description","settings":{}}},"block_order":["title","price","variant_picker","custom_liquid_A33CNp","inventory_wqyLey","quantity_selector","buy_buttons","custom_liquid_YcfHgh","custom_liquid_46mDJi","collapsible_tab_C4cK7c","collapsible_tab_Xqhqqp","collapsible_tab_ehAc9H","description"],"custom_css":[".product-form__submit {background-color: #c7e8e1; color: black; font-weight: 450; border: none;}","h1 {font-size: 21px; color: black; font-weight: 501;}",".price__sale {font-size: 21px; font-weight: 600; color: black;}"],"settings":{"enable_sticky_info":true,"color_scheme":"scheme-1","media_size":"small","constrain_to_viewport":true,"media_fit":"cover","gallery_layout":"thumbnail","media_position":"left","image_zoom":"none","mobile_thumbnails":"hide","hide_variants":true,"enable_video_looping":false,"padding_top":20,"padding_bottom":24}},"17554106387141f532":{"type":"apps","settings":{"include_margins":true}},"1757934387414c9714":{"type":"apps","settings":{"include_margins":true}},"image_banner_BQbDXT":{"type":"image-banner","settings":{"image":"shopify:\/\/shop_images\/Black_White_Special_Watch_Mobile_Banner_Ad_3_1.png","image_overlay_opacity":0,"image_height":"adapt","desktop_content_position":"middle-center","show_text_box":false,"desktop_content_alignment":"center","color_scheme":"","image_behavior":"none","mobile_content_alignment":"center","stack_images_on_mobile":true,"show_text_below":false}},"related-products":{"type":"related-products","settings":{"heading":"You may also like","heading_size":"h2","products_to_show":4,"columns_desktop":4,"color_scheme":"scheme-1","image_ratio":"square","image_shape":"default","show_secondary_image":false,"show_vendor":false,"show_rating":false,"columns_mobile":"2","padding_top":20,"padding_bottom":24}},"17290735181c2fd6ca":{"type":"apps","settings":{"include_margins":true}}},"order":["main","17554106387141f532","1757934387414c9714","image_banner_BQbDXT","related-products","17290735181c2fd6ca"]}
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "tw_trust_row": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"tw-pdp-trust-trio\">\n  <div class=\"tw-pdp-trust-item\">\n    <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/></svg>\n    <div><strong>Cash on Delivery</strong><span>Available</span></div>\n  </div>\n  <div class=\"tw-pdp-trust-item\">\n    <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>\n    <div><strong>100% Secure</strong><span>Checkout</span></div>\n  </div>\n  <div class=\"tw-pdp-trust-item\">\n    <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"1 4 1 10 7 10\"/><path d=\"M3.51 15a9 9 0 1 0 2.13-9.36L1 10\"/></svg>\n    <div><strong>7-Day Replace</strong><span>If damaged</span></div>\n  </div>\n</div>"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "custom_liquid_46mDJi": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"tw-pdp-perk-card\">\n  <div class=\"tw-pdp-perk-card__head\">\n    <span class=\"tw-pdp-perk-card__eyebrow\">PREPAID PERKS</span>\n    <span class=\"tw-pdp-perk-card__chip\" aria-hidden=\"true\"></span>\n  </div>\n  <div class=\"tw-pdp-perk-card__main\">\n    <span class=\"tw-pdp-perk-card__amount\">₹100 <small>OFF</small></span>\n    <span class=\"tw-pdp-perk-card__sub\">Pay online, save instantly at checkout</span>\n  </div>\n  <div class=\"tw-pdp-perk-card__tags\">\n    <span>Ships first</span>\n    <span>Tracking on WhatsApp</span>\n    <span>Priority support</span>\n  </div>\n  <div class=\"tw-pdp-perk-card__foot\">\n    <span class=\"tw-pdp-perk-card__brand\">Time Ware</span>\n    <span class=\"tw-pdp-perk-card__dispatch\">Ships within 24 hrs</span>\n  </div>\n</div>"
+          }
+        },
+        "custom_liquid_A33CNp": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"tw-pdp-orders-bar\">\n  <span class=\"tw-pdp-viewers__dot\" aria-hidden=\"true\"></span>\n  <span><strong>100+ orders delivered</strong> in the last 30 days</span>\n</div>"
+          }
+        },
+        "inventory_wqyLey": {
+          "type": "inventory",
+          "settings": {
+            "text_style": "body",
+            "inventory_threshold": 10,
+            "show_inventory_quantity": true
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "tw_pay_strip": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"tw-pdp-confidence\">\n  <div class=\"tw-pdp-confidence__items\">\n    <span><strong>Money back</strong><small>If not delivered</small></span>\n    <span><strong>Replacement</strong><small>7 days, if damaged</small></span>\n    <span><strong>Quick dispatch</strong><small>Within 24 hrs</small></span>\n  </div>\n</div>\n<div class=\"tw-pdp-paystrip\">\n  <div class=\"tw-pdp-paystrip__label\">\n    <span>PAY SECURELY WITH</span>\n    <strong>100% SECURE PAYMENTS</strong>\n  </div>\n  <div class=\"tw-pdp-paystrip__logos\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0881/8153/9105/files/upi.jpg?v=1724333431\" alt=\"UPI\" loading=\"lazy\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0881/8153/9105/files/visa.jpg?v=1724333432\" alt=\"VISA\" loading=\"lazy\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0881/8153/9105/files/gpaywebp.webp?v=1724333430\" alt=\"Google Pay\" loading=\"lazy\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0881/8153/9105/files/phone_p.png?v=1724333430\" alt=\"Paytm\" loading=\"lazy\">\n  </div>\n</div>"
+          }
+        },
+        "custom_liquid_YcfHgh": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"tw-pdp-arrives\">\n  <div class=\"tw-pdp-arrives__head\">\n    <div>\n      <span class=\"tw-pdp-arrives__kicker\">ARRIVES BY</span>\n      <strong class=\"tw-pdp-arrives__eta\" id=\"tw-eta-main\">In 4-5 Days</strong>\n    </div>\n    <span class=\"tw-pdp-arrives__pill\">5 DAYS DOOR TO DOOR</span>\n  </div>\n  <div class=\"tw-pdp-timeline\">\n    <div class=\"tw-pdp-timeline__step\">\n      <span class=\"tw-pdp-timeline__icon\" aria-hidden=\"true\">\n        <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/></svg>\n      </span>\n      <strong class=\"tw-pdp-timeline__label\">Ordered</strong>\n      <span class=\"tw-pdp-timeline__date\" id=\"tw-order-date\">Today</span>\n    </div>\n    <div class=\"tw-pdp-timeline__line\" aria-hidden=\"true\"></div>\n    <div class=\"tw-pdp-timeline__step\">\n      <span class=\"tw-pdp-timeline__icon\" aria-hidden=\"true\">\n        <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"3\" width=\"15\" height=\"13\"/><polygon points=\"16 8 20 8 23 11 23 16 16 16 16 8\"/><circle cx=\"5.5\" cy=\"18.5\" r=\"2.5\"/><circle cx=\"18.5\" cy=\"18.5\" r=\"2.5\"/></svg>\n      </span>\n      <strong class=\"tw-pdp-timeline__label\">Dispatches</strong>\n      <span class=\"tw-pdp-timeline__date\" id=\"tw-ship-date\">Tomorrow</span>\n    </div>\n    <div class=\"tw-pdp-timeline__line\" aria-hidden=\"true\"></div>\n    <div class=\"tw-pdp-timeline__step\">\n      <span class=\"tw-pdp-timeline__icon\" aria-hidden=\"true\">\n        <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/></svg>\n      </span>\n      <strong class=\"tw-pdp-timeline__label\">Delivered</strong>\n      <span class=\"tw-pdp-timeline__date\" id=\"tw-delivery-date\">In 5 Days</span>\n    </div>\n  </div>\n  <div class=\"tw-pdp-arrives__foot\">\n    <span>&#10003; Secure checkout</span>\n    <span>&#10003; 7-day replacement</span>\n    <span>&#10003; Tracked dispatch</span>\n  </div>\n</div>\n<script>\n  (function () {\n    var fmt = function (d) { return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); };\n    var fmtS = function (d) { return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); };\n    var today = new Date();\n    var ship = new Date(today); ship.setDate(today.getDate() + 1);\n    var del = new Date(today); del.setDate(today.getDate() + 5);\n    var eta = document.getElementById('tw-eta-main');\n    var o = document.getElementById('tw-order-date');\n    var s = document.getElementById('tw-ship-date');\n    var dl = document.getElementById('tw-delivery-date');\n    if (eta) eta.textContent = fmt(del);\n    if (o) o.textContent = 'Today, ' + fmtS(today);\n    if (s) s.textContent = fmtS(ship);\n    if (dl) dl.textContent = fmtS(del);\n  })();\n</script>"
+          }
+        },
+        "collapsible_tab_desc": {
+          "type": "description",
+          "settings": {}
+        },
+        "collapsible_tab_C4cK7c": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping & delivery",
+            "icon": "plane",
+            "content": "<p>Free delivery across India in <strong>4 to 6 working days</strong>. Orders are dispatched within 24 hours with tracking link shared as soon as your parcel ships.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_Xqhqqp": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Is online payment safe?",
+            "icon": "price_tag",
+            "content": "<p>Yes — <strong>online payment is 100% secure</strong> via UPI, VISA, Mastercard, Google Pay, or Paytm. Paying online unlocks an instant prepaid discount.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_ehAc9H": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Returns & replacement",
+            "icon": "return",
+            "content": "<p>We offer <strong>7-day replacement</strong> if your watch arrives damaged. Simply record a quick unboxing video when receiving the parcel and message us on WhatsApp.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "tw_trust_row",
+        "price",
+        "variant_picker",
+        "custom_liquid_46mDJi",
+        "custom_liquid_A33CNp",
+        "inventory_wqyLey",
+        "quantity_selector",
+        "buy_buttons",
+        "tw_pay_strip",
+        "custom_liquid_YcfHgh",
+        "collapsible_tab_desc",
+        "collapsible_tab_C4cK7c",
+        "collapsible_tab_Xqhqqp",
+        "collapsible_tab_ehAc9H"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "small",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail",
+        "media_position": "left",
+        "image_zoom": "none",
+        "mobile_thumbnails": "show",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 24,
+        "padding_bottom": 36
+      }
+    },
+    "pdp_marquee": {
+      "type": "marquee",
+      "blocks": {
+        "m1": {
+          "type": "text",
+          "settings": {
+            "new_text": "QUALITY CHECKED BEFORE DISPATCH"
+          }
+        },
+        "m2": {
+          "type": "text",
+          "settings": {
+            "new_text": "7-DAY REPLACEMENT"
+          }
+        },
+        "m3": {
+          "type": "text",
+          "settings": {
+            "new_text": "5-7 DAY FREE DELIVERY"
+          }
+        },
+        "m4": {
+          "type": "text",
+          "settings": {
+            "new_text": "FLAT ₹100 OFF PREPAID"
+          }
+        }
+      },
+      "block_order": ["m1", "m2", "m3", "m4"],
+      "settings": {
+        "colorBackground": "#105063",
+        "colorText": "#faf7f1",
+        "link": "",
+        "marquee_height": 42,
+        "font_size": 14
+      }
+    },
+    "pdp_faq": {
+      "type": "buyers-guide-faq",
+      "blocks": {
+        "q1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is this watch suitable for daily wear?",
+            "answer": "<p>Yes — designed for everyday wear with durable stainless steel or resin build. Avoid submerging in deep water or hot showers.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Orders dispatch within 24 hours and arrive across India in 4–6 working days with free shipping.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which payment methods can I use?",
+            "answer": "<p>Cash on Delivery (COD) is available on serviceable PIN codes. You can also pay online via UPI, GPay, Paytm, or card to save ₹100 instantly.</p>"
+          }
+        },
+        "q4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I get a replacement if damaged?",
+            "answer": "<p>Yes! Share a quick unboxing video and order number within 7 days of delivery and we will arrange a free replacement.</p>"
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"],
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "Questions, answered.",
+        "description": "Everything you need to know about ordering from Time Ware.",
+        "cta_label": "Explore all watches",
+        "cta_link": "shopify://collections/all",
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 28,
+        "padding_bottom": 44
+      }
+    },
+    "sticky_bar": {
+      "type": "sticky-product-bar",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "pdp_marquee",
+    "pdp_faq",
+    "related-products",
+    "sticky_bar"
+  ]
+}
