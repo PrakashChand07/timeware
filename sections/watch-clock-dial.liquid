@@ -1,0 +1,807 @@
+{%- liquid
+  assign dial_collection = section.settings.collection
+  if dial_collection == blank
+    assign dial_collection = collections.all
+  endif
+  assign dial_products = dial_collection.products
+  assign default_labels = "First light|The commute|At the desk|Lunch, outdoors|The gym|The meeting|Golden hour|The weekend|Across time zones|After dark|Off duty|Black tie" | split: "|"
+  assign interval_sec = section.settings.auto_interval | default: '5' | plus: 0
+  assign interval_ms = interval_sec | times: 1000
+-%}
+
+<section
+  id="watch-dial-{{ section.id }}"
+  class="watch-dial-section"
+  data-interval-ms="{{ interval_ms }}"
+  style="
+    --wd-pad-top: {{ section.settings.padding_top }}px;
+    --wd-pad-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="watch-dial__inner page-width">
+    <!-- Left Editorial Column -->
+    <div class="watch-dial__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="watch-dial__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="watch-dial__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <p class="watch-dial__desc">{{ section.settings.description | escape }}</p>
+      {%- endif -%}
+
+      <a
+        href="{{ dial_products.first.url | default: '/collections/all' }}"
+        class="watch-dial__cta"
+        data-wd-cta
+      >
+        <span>{{ section.settings.button_label | default: 'View the watch' | escape }}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <!-- Center Circular Clock Dial -->
+    <div class="watch-dial__stage-wrap">
+      <div class="watch-dial__stage" data-wd-stage>
+        <!-- Concentric rings & ticks -->
+        <svg class="watch-dial__rings" viewBox="0 0 600 600" aria-hidden="true">
+          <circle cx="300" cy="300" r="290" fill="none" stroke="rgba(212,169,98,0.22)" stroke-width="1"/>
+          <circle cx="300" cy="300" r="270" fill="none" stroke="rgba(212,169,98,0.14)" stroke-width="1"/>
+          <circle cx="300" cy="300" r="215" fill="none" stroke="rgba(212,169,98,0.08)" stroke-width="1"/>
+          <circle cx="300" cy="300" r="155" fill="none" stroke="rgba(212,169,98,0.12)" stroke-width="1"/>
+          <circle cx="300" cy="300" r="130" fill="none" stroke="rgba(212,169,98,0.08)" stroke-width="1"/>
+          {%- for t in (0..59) -%}
+            {%- assign t_angle = t | times: 6 -%}
+            {%- assign is_major = t | modulo: 5 -%}
+            <line
+              x1="300"
+              y1="{% if is_major == 0 %}14{% else %}22{% endif %}"
+              x2="300"
+              y2="30"
+              stroke="{% if is_major == 0 %}rgba(212,169,98,0.55){% else %}rgba(212,169,98,0.2){% endif %}"
+              stroke-width="{% if is_major == 0 %}1.5{% else %}1{% endif %}"
+              transform="rotate({{ t_angle }} 300 300)"
+            />
+          {%- endfor -%}
+        </svg>
+
+        <!-- Fixed 12 o'clock marker triangle -->
+        <div class="watch-dial__top-marker" aria-hidden="true"></div>
+
+        <!-- Single moving sweep needle + center pin -->
+        <div class="watch-dial__second-wrap" data-wd-second aria-hidden="true">
+          <div class="watch-dial__second-hand"></div>
+        </div>
+        <div class="watch-dial__needle-dot" aria-hidden="true"></div>
+
+        <!-- Rotating wheel containing 12 watch slots -->
+        <div class="watch-dial__wheel" data-wd-wheel>
+          {%- for i in (0..11) -%}
+            {%- assign angle = i | times: 30 -%}
+            {%- assign product = dial_products[i] -%}
+            {%- if product == blank and dial_products.size > 0 -%}
+              {%- assign wrap_idx = i | modulo: dial_products.size -%}
+              {%- assign product = dial_products[wrap_idx] -%}
+            {%- endif -%}
+            {%- assign hour_num = i | plus: 1 -%}
+            {%- if hour_num < 10 -%}
+              {%- assign hour_str = '0' | append: hour_num -%}
+            {%- else -%}
+              {%- assign hour_str = hour_num | append: '' -%}
+            {%- endif -%}
+            {%- assign label = default_labels[i] -%}
+            {%- if product -%}
+              <button
+                type="button"
+                class="watch-dial__slot{% if i == 0 %} is-active{% endif %}"
+                style="--wd-angle: {{ angle }}deg;"
+                data-wd-slot
+                data-index="{{ i }}"
+                data-hour="{{ hour_str }}"
+                data-label="{{ label | escape }}"
+                data-vendor="{{ product.vendor | escape }}"
+                data-title="{{ product.title | escape }}"
+                data-price="{{ product.price | money_without_trailing_zeros | escape }}"
+                data-url="{{ product.url }}"
+                aria-label="Hour {{ hour_str }}: {{ product.title | escape }}"
+              >
+                <span class="watch-dial__hour-num">{{ hour_str }}</span>
+                <span class="watch-dial__watch-card">
+                  <span class="watch-dial__watch-inner">
+                    {%- if product.featured_media -%}
+                      <img
+                        src="{{ product.featured_media | image_url: width: 260 }}"
+                        alt="{{ product.title | escape }}"
+                        loading="lazy"
+                        width="260"
+                        height="260"
+                      >
+                    {%- else -%}
+                      {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {%- endif -%}
+                  </span>
+                </span>
+              </button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        <!-- Center Info Readout -->
+        <div class="watch-dial__center" aria-live="polite">
+          <span class="watch-dial__center-hour" data-wd-hour>01</span>
+          <span class="watch-dial__center-label" data-wd-label>{{ default_labels[0] | upcase }}</span>
+          <span class="watch-dial__center-dot" aria-hidden="true"></span>
+          {%- if dial_products.first -%}
+            <span class="watch-dial__center-vendor" data-wd-vendor>{{ dial_products.first.vendor | escape }}</span>
+            <span class="watch-dial__center-title" data-wd-title>{{ dial_products.first.title | escape }}</span>
+            <span class="watch-dial__center-price" data-wd-price>{{ dial_products.first.price | money_without_trailing_zeros }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Index Column -->
+    <div class="watch-dial__index-wrap">
+      <span class="watch-dial__eyebrow">{{ section.settings.index_eyebrow | default: 'THE INDEX' | escape }}</span>
+      <ul class="watch-dial__index" role="list">
+        {%- for i in (0..11) -%}
+          {%- assign hour_num = i | plus: 1 -%}
+          {%- if hour_num < 10 -%}
+            {%- assign hour_str = '0' | append: hour_num -%}
+          {%- else -%}
+            {%- assign hour_str = hour_num | append: '' -%}
+          {%- endif -%}
+          {%- assign label = default_labels[i] -%}
+          <li>
+            <button
+              type="button"
+              class="watch-dial__index-btn{% if i == 0 %} is-active{% endif %}"
+              data-wd-index-btn
+              data-index="{{ i }}"
+            >
+              <span class="watch-dial__index-num">{{ hour_str }}</span>
+              <span class="watch-dial__index-label">{{ label }}</span>
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .watch-dial-section {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(16, 80, 99, 0.28) 0%, rgba(16, 14, 11, 0.96) 50%, #0d0b08 100%);
+    color: #f6f2ea;
+    padding-top: var(--wd-pad-top, 56px);
+    padding-bottom: var(--wd-pad-bottom, 56px);
+    overflow: hidden;
+  }
+
+  .watch-dial__inner {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.85fr) minmax(320px, 1.5fr) minmax(180px, 0.65fr);
+    align-items: center;
+    gap: 3.6rem;
+  }
+
+  /* Left copy */
+  .watch-dial__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .watch-dial__eyebrow {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(212, 169, 98, 0.8);
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .watch-dial__heading {
+    margin: 0 0 1.6rem;
+    font-size: clamp(3rem, 3.3vw, 4.4rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+  }
+
+  .watch-dial__desc {
+    margin: 0 0 2.6rem;
+    font-size: 1.42rem;
+    line-height: 1.6;
+    color: rgba(246, 242, 234, 0.68);
+    max-width: 30rem;
+  }
+
+  .watch-dial__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 4.5rem;
+    padding: 0 2.2rem;
+    border-radius: 999px;
+    background: #105063;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(16, 80, 99, 0.42);
+    transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  }
+
+  .watch-dial__cta:hover {
+    background: #166a82;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(16, 80, 99, 0.55);
+  }
+
+  /* Center dial stage */
+  .watch-dial__stage-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 0;
+  }
+
+  .watch-dial__stage {
+    --wd-size: min(560px, 86vw);
+    --wd-radius: calc(var(--wd-size) * 0.375);
+    --wd-wheel-rot: 0deg;
+    position: relative;
+    width: var(--wd-size);
+    height: var(--wd-size);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .watch-dial__rings {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .watch-dial__top-marker {
+    display: block !important;
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 9px solid #1ca68d;
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  /* Rotating thin gold needle (main sweep hand) */
+  .watch-dial__needle-wrap,
+  .watch-dial__second-wrap {
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .watch-dial__second-wrap {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 5;
+  }
+
+  .watch-dial__needle {
+    display: block !important;
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    width: 2.5px;
+    height: calc(var(--wd-size) * 0.36);
+    transform: translateX(-50%);
+    background: linear-gradient(to top, rgba(212, 169, 98, 0.35) 0%, #d4a962 50%, #fae0a8 100%);
+    border-radius: 99px;
+    box-shadow: 0 0 12px rgba(212, 169, 98, 0.75);
+  }
+
+  .watch-dial__second-hand {
+    display: block !important;
+    position: absolute;
+    left: 50%;
+    bottom: calc(50% - 26px);
+    width: 1.5px;
+    height: calc(var(--wd-size) * 0.41 + 26px);
+    transform: translateX(-50%);
+    background: linear-gradient(to top, rgba(28, 166, 141, 0.45) 0%, #1ca68d 60%, #80eed8 100%);
+    border-radius: 99px;
+    box-shadow: 0 0 8px rgba(28, 166, 141, 0.55);
+  }
+
+  .watch-dial__needle-dot {
+    display: block !important;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fae0a8 0%, #d4a962 65%, #8a6428 100%);
+    border: 2px solid #15120d;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 14px rgba(212, 169, 98, 0.9);
+    z-index: 7;
+    pointer-events: none;
+  }
+
+  /* Rotating circular wheel of 12 watches */
+  .watch-dial__wheel {
+    position: absolute;
+    inset: 0;
+    transform: rotate(var(--wd-wheel-rot));
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 4;
+  }
+
+  .watch-dial__slot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    /* Place on circle rim & counter-rotate so watches always stand upright */
+    transform:
+      translate(-50%, -50%)
+      rotate(var(--wd-angle))
+      translateY(calc(-1 * var(--wd-radius)))
+      rotate(calc(-1 * (var(--wd-angle) + var(--wd-wheel-rot))));
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .watch-dial__hour-num {
+    position: absolute;
+    top: -1.8rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: rgba(212, 169, 98, 0.55);
+    pointer-events: none;
+    transition: color 0.3s ease;
+  }
+
+  .watch-dial__slot.is-active .watch-dial__hour-num {
+    top: -3.2rem;
+    color: #f5d89e;
+  }
+
+  .watch-dial__watch-card {
+    display: block;
+    width: calc(var(--wd-size) * 0.145);
+    height: calc(var(--wd-size) * 0.145);
+    border-radius: 50%;
+    padding: 0.35rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(212, 169, 98, 0.18);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.65s ease,
+      border-color 0.45s ease,
+      opacity 0.45s ease;
+    opacity: 0.72;
+  }
+
+  .watch-dial__watch-inner {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #1b1813;
+  }
+
+  .watch-dial__watch-inner img,
+  .watch-dial__watch-inner .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .watch-dial__slot:hover .watch-dial__watch-card {
+    opacity: 0.95;
+    border-color: rgba(212, 169, 98, 0.6);
+  }
+
+  .watch-dial__slot.is-active .watch-dial__watch-card {
+    transform: scale(1.38);
+    opacity: 1;
+    border-color: #d4a962;
+    box-shadow: 0 0 0 4px rgba(212, 169, 98, 0.16), 0 12px 30px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Center readout */
+  .watch-dial__center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(var(--wd-size) * 0.42);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .watch-dial__center-hour {
+    font-size: clamp(2.8rem, 4vw, 4.4rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: rgba(246, 242, 234, 0.85);
+  }
+
+  .watch-dial__center-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: rgba(212, 169, 98, 0.85);
+    text-transform: uppercase;
+  }
+
+  .watch-dial__center-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #d4a962;
+    margin: 0.35rem 0;
+  }
+
+  .watch-dial__center-vendor {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(246, 242, 234, 0.52);
+  }
+
+  .watch-dial__center-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #ffffff;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .watch-dial__center-price {
+    font-size: 1.42rem;
+    font-weight: 700;
+    color: #f5d89e;
+    margin-top: 0.1rem;
+  }
+
+  /* Right Index */
+  .watch-dial__index-wrap {
+    text-align: left;
+  }
+
+  .watch-dial__index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .watch-dial__index-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 0.5rem 0.6rem;
+    border: 0;
+    background: transparent;
+    color: rgba(246, 242, 234, 0.48);
+    font-size: 1.25rem;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 0.4rem;
+    transition: color 0.25s ease, background-color 0.25s ease;
+  }
+
+  .watch-dial__index-btn:hover {
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .watch-dial__index-btn.is-active {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .watch-dial__index-num {
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    color: rgba(212, 169, 98, 0.65);
+    min-width: 2rem;
+  }
+
+  .watch-dial__index-btn.is-active .watch-dial__index-num {
+    color: #f5d89e;
+  }
+
+  /* Tablet & Mobile */
+  @media screen and (max-width: 1099px) {
+    .watch-dial__inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      text-align: center;
+    }
+
+    .watch-dial__copy {
+      align-items: center;
+      text-align: center;
+    }
+
+    .watch-dial__desc {
+      max-width: 48rem;
+    }
+
+    .watch-dial__index-wrap {
+      max-width: 46rem;
+      width: 100%;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .watch-dial__index {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.3rem 1.2rem;
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    .watch-dial__stage {
+      --wd-size: min(360px, 92vw);
+    }
+
+    .watch-dial__hour-num {
+      top: -1.35rem;
+      font-size: 0.78rem;
+    }
+
+    .watch-dial__center-title {
+      font-size: 1.1rem;
+    }
+
+    .watch-dial__center-price {
+      font-size: 1.15rem;
+    }
+
+    .watch-dial__center-label {
+      font-size: 0.78rem;
+    }
+
+    .watch-dial__center-vendor {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    function initWatchDial(sectionEl) {
+      if (!sectionEl || sectionEl.dataset.wdInit === '1') return;
+      sectionEl.dataset.wdInit = '1';
+
+      var stage = sectionEl.querySelector('[data-wd-stage]');
+      var secondHand = sectionEl.querySelector('[data-wd-second]');
+      var slots = Array.prototype.slice.call(sectionEl.querySelectorAll('[data-wd-slot]'));
+      var indexBtns = Array.prototype.slice.call(sectionEl.querySelectorAll('[data-wd-index-btn]'));
+      var ctaEl = sectionEl.querySelector('[data-wd-cta]');
+      var hourEl = sectionEl.querySelector('[data-wd-hour]');
+      var labelEl = sectionEl.querySelector('[data-wd-label]');
+      var vendorEl = sectionEl.querySelector('[data-wd-vendor]');
+      var titleEl = sectionEl.querySelector('[data-wd-title]');
+      var priceEl = sectionEl.querySelector('[data-wd-price]');
+
+      if (!slots.length || !stage) return;
+
+      var total = slots.length;
+      var currentIdx = 0;
+      var stepAngle = 360 / total;
+      var secAngle = 0;
+      var tickTimer = null;
+
+      function setActive(idx) {
+        currentIdx = ((idx % total) + total) % total;
+        var wheelRot = -currentIdx * stepAngle;
+        stage.style.setProperty('--wd-wheel-rot', wheelRot + 'deg');
+
+        slots.forEach(function (btn, i) {
+          btn.classList.toggle('is-active', i === currentIdx);
+        });
+        indexBtns.forEach(function (btn, i) {
+          btn.classList.toggle('is-active', i === currentIdx);
+        });
+
+        var activeSlot = slots[currentIdx];
+        if (!activeSlot) return;
+
+        if (hourEl) hourEl.textContent = activeSlot.dataset.hour || '';
+        if (labelEl) labelEl.textContent = (activeSlot.dataset.label || '').toUpperCase();
+        if (vendorEl) vendorEl.textContent = activeSlot.dataset.vendor || '';
+        if (titleEl) titleEl.textContent = activeSlot.dataset.title || '';
+        if (priceEl) priceEl.textContent = activeSlot.dataset.price || '';
+        if (ctaEl && activeSlot.dataset.url) ctaEl.setAttribute('href', activeSlot.dataset.url);
+      }
+
+      function startTimer() {
+        stopTimer();
+        tickTimer = window.setInterval(function () {
+          secAngle += 6;
+          if (secondHand) {
+            secondHand.style.transform = 'rotate(' + secAngle + 'deg)';
+          }
+          // Every 30deg (5 ticks), the needle reaches the next watch position -> rotate wheel to next watch
+          if (secAngle % stepAngle === 0) {
+            setActive(currentIdx + 1);
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (tickTimer) {
+          window.clearInterval(tickTimer);
+          tickTimer = null;
+        }
+      }
+
+      slots.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = parseInt(btn.dataset.index || '0', 10);
+          setActive(idx);
+          secAngle = idx * stepAngle;
+          if (secondHand) {
+            secondHand.style.transform = 'rotate(' + secAngle + 'deg)';
+          }
+          startTimer();
+        });
+      });
+
+      indexBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = parseInt(btn.dataset.index || '0', 10);
+          setActive(idx);
+          secAngle = idx * stepAngle;
+          if (secondHand) {
+            secondHand.style.transform = 'rotate(' + secAngle + 'deg)';
+          }
+          startTimer();
+        });
+      });
+
+      sectionEl.addEventListener('mouseenter', stopTimer);
+      sectionEl.addEventListener('mouseleave', startTimer);
+
+      setActive(0);
+      startTimer();
+    }
+
+    document.querySelectorAll('.watch-dial-section').forEach(initWatchDial);
+    document.addEventListener('shopify:section:load', function (e) {
+      var el = e.target.querySelector('.watch-dial-section');
+      if (el) initWatchDial(el);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Watch Clock Dial",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "TWELVE ON THE DIAL"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Twelve watches, twelve hours."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "One watch for every hour you keep. The dial turns on its own. Click an hour, or take one from the index."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View the watch"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection (shows first 12 watches)"
+    },
+    {
+      "type": "text",
+      "id": "index_eyebrow",
+      "label": "Right index heading",
+      "default": "THE INDEX"
+    },
+    {
+      "type": "select",
+      "id": "auto_interval",
+      "label": "Auto-rotate interval",
+      "default": "5",
+      "options": [
+        { "value": "3", "label": "Every 3 seconds" },
+        { "value": "5", "label": "Every 5 seconds" },
+        { "value": "10", "label": "Every 10 seconds" },
+        { "value": "30", "label": "Every 30 seconds" },
+        { "value": "60", "label": "Every 1 minute" },
+        { "value": "300", "label": "Every 5 minutes" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Watch Clock Dial"
+    }
+  ]
+}
+{% endschema %}
