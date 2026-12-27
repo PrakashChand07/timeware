@@ -145,29 +145,6 @@
         "title_size_mobile": 1.8
       }
     },
-    "watch_wall_marquee": {
-      "type": "watch-wall",
-      "settings": {
-        "eyebrow": "THE WALL",
-        "heading": "Every watch we hold, moving past.",
-        "description": "Curated watches from top brands, every one in stock and ready to ship. Reach in and take one.",
-        "collection": "all",
-        "primary_label": "Shop all watches",
-        "primary_link": "shopify://collections/all",
-        "secondary_label": "Explore popular",
-        "secondary_link": "shopify://collections/popular-collection",
-        "stat1_value": "7+",
-        "stat1_label": "HOUSES",
-        "stat2_value": "",
-        "stat2_label": "IN STOCK",
-        "stat3_value": "Free",
-        "stat3_label": "DELIVERY",
-        "scroll_speed": 34,
-        "wall_height": 640,
-        "padding_top": 24,
-        "padding_bottom": 24
-      }
-    },
     "featured-collection": {
       "type": "featured-collection",
       "custom_css": [],
@@ -195,6 +172,29 @@
         "swipe_on_mobile": false,
         "padding_top": 16,
         "padding_bottom": 20
+      }
+    },
+    "watch_wall_marquee": {
+      "type": "watch-wall",
+      "settings": {
+        "eyebrow": "THE WALL",
+        "heading": "Every watch we hold, moving past.",
+        "description": "Curated watches from top brands, every one in stock and ready to ship. Reach in and take one.",
+        "collection": "all",
+        "primary_label": "Shop all watches",
+        "primary_link": "shopify://collections/all",
+        "secondary_label": "Explore popular",
+        "secondary_link": "shopify://collections/popular-collection",
+        "stat1_value": "7+",
+        "stat1_label": "HOUSES",
+        "stat2_value": "",
+        "stat2_label": "IN STOCK",
+        "stat3_value": "Free",
+        "stat3_label": "DELIVERY",
+        "scroll_speed": 34,
+        "wall_height": 640,
+        "padding_top": 24,
+        "padding_bottom": 24
       }
     },
     "watch_clock_dial": {
@@ -765,15 +765,15 @@
     "fa_autoplay_slideshow_HTLgd3",
     "video_autoplay_4z4KFq",
     "collection_slider_AbPnYC",
-    "watch_wall_marquee",
     "featured-collection",
+    "watch_wall_marquee",
+    "bestseller_stories",
     "watch_clock_dial",
     "rich_text_3NxQaL",
     "marquee_UBmj7g",
     "image_banner_efPQRU",
     "featured_product_3ejAEt",
     "1727847171f216f1d0",
-    "bestseller_stories",
     "featured_collection_jA7Kmr",
     "rich_text_JEkJpc",
     "marquee_mcFXei",
